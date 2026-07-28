@@ -15,6 +15,7 @@ pub(crate) mod evp_h;
 pub(crate) mod http_h;
 pub(crate) mod indicator_h;
 pub(crate) mod lhash_h;
+pub(crate) mod obj_mac_h;
 pub(crate) mod objects_h;
 pub(crate) mod pkcs7_h;
 pub(crate) mod rand_h;

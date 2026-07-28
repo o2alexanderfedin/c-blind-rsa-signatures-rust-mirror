@@ -1,6 +1,12 @@
 use super::*;
 use crate::gen::types_h::{ASN1INTEGER, X509ALGOR};
 
+pub const RSA_3: i64 = 0x3;
+
+pub const RSA_F4: i64 = 0x10001;
+
+pub const RSA_NO_PADDING: i32 = 3;
+
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub(crate) struct RsaPssParamsSt {

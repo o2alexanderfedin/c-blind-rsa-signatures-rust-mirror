@@ -1,6 +1,8 @@
 use super::*;
 use crate::gen::types_h::{BNMONTCTX, EVPMD, EVPPKEY};
 
+pub const BRSA_DEFAULT_SALT_LENGTH: u64 = -1i32 as u64 as u64;
+
 /// Hash functions
 pub(crate) const BRSA_SHA256: u32 = 0;
 

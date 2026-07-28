@@ -1,12 +1,12 @@
 use super::*;
-use crate::{
-    StackStPKCS7, StackStPKCS7RECIPINFO, StackStPKCS7SIGNERINFO, StackStX509,
-    StackStX509ALGOR, StackStX509ATTRIBUTE, StackStX509CRL,
-};
 use crate::gen::stack_h::OPENSSLSTACK;
 use crate::gen::types_h::{
-    ASN1INTEGER, ASN1OBJECT, ASN1OCTETSTRING, ASN1TYPE, EVPCIPHER, EVPPKEY,
-    OSSLLIBCTX, X509, X509ALGOR, X509NAME,
+    ASN1INTEGER, ASN1OBJECT, ASN1OCTETSTRING, ASN1TYPE, EVPCIPHER, EVPPKEY, OSSLLIBCTX, X509,
+    X509ALGOR, X509NAME,
+};
+use crate::{
+    StackStPKCS7, StackStPKCS7RECIPINFO, StackStPKCS7SIGNERINFO, StackStX509, StackStX509ALGOR,
+    StackStX509ATTRIBUTE, StackStX509CRL,
 };
 
 ///-
@@ -55,12 +55,10 @@ pub(crate) type PKCS7SIGNERINFO = Pkcs7SignerInfoSt;
 
 /// clang-format off
 pub(crate) type SkPKCS7SIGNERINFOCompfunc =
-    unsafe extern "C" fn(*const *const Pkcs7SignerInfoSt,
-        *const *const Pkcs7SignerInfoSt) -> i32;
+    unsafe extern "C" fn(*const *const Pkcs7SignerInfoSt, *const *const Pkcs7SignerInfoSt) -> i32;
 
 /// clang-format off
-pub(crate) type SkPKCS7SIGNERINFOFreefunc =
-    unsafe extern "C" fn(*mut Pkcs7SignerInfoSt) -> ();
+pub(crate) type SkPKCS7SIGNERINFOFreefunc = unsafe extern "C" fn(*mut Pkcs7SignerInfoSt) -> ();
 
 /// clang-format off
 pub(crate) type SkPKCS7SIGNERINFOCopyfunc =
@@ -68,76 +66,77 @@ pub(crate) type SkPKCS7SIGNERINFOCopyfunc =
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn sk_pkcs7_signer_info_freefunc_thunk(freefunc_arg:
-        unsafe extern "C" fn(*mut ()) -> (), ptr: *mut ()) -> () {
-    let freefunc: Option<unsafe extern "C" fn(*mut Pkcs7SignerInfoSt) -> ()> =
-        Some(unsafe {
-                core::mem::transmute::<*const (),
-                        unsafe extern "C" fn(*mut Pkcs7SignerInfoSt)
-                            -> ()>(freefunc_arg as *const ())
-            });
-    unsafe {
-        freefunc.unwrap()(ptr as *mut PKCS7SIGNERINFO as
-                *mut Pkcs7SignerInfoSt)
-    };
+pub(crate) extern "C" fn sk_pkcs7_signer_info_freefunc_thunk(
+    freefunc_arg: unsafe extern "C" fn(*mut ()) -> (),
+    ptr: *mut (),
+) -> () {
+    let freefunc: Option<unsafe extern "C" fn(*mut Pkcs7SignerInfoSt) -> ()> = Some(unsafe {
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*mut Pkcs7SignerInfoSt) -> ()>(
+            freefunc_arg as *const (),
+        )
+    });
+    unsafe { freefunc.unwrap()(ptr as *mut PKCS7SIGNERINFO as *mut Pkcs7SignerInfoSt) };
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_pkcs7_signer_info_type(ptr:
-        *mut PKCS7SIGNERINFO) -> *mut PKCS7SIGNERINFO {
+pub(crate) extern "C" fn ossl_check_pkcs7_signer_info_type(
+    ptr: *mut PKCS7SIGNERINFO,
+) -> *mut PKCS7SIGNERINFO {
     return ptr;
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_const_pkcs7_signer_info_sk_type(sk:
-        *const StackStPKCS7SIGNERINFO) -> *const OPENSSLSTACK {
+pub(crate) extern "C" fn ossl_check_const_pkcs7_signer_info_sk_type(
+    sk: *const StackStPKCS7SIGNERINFO,
+) -> *const OPENSSLSTACK {
     return sk as *const OPENSSLSTACK;
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_pkcs7_signer_info_sk_type(sk:
-        *mut StackStPKCS7SIGNERINFO) -> *mut OPENSSLSTACK {
+pub(crate) extern "C" fn ossl_check_pkcs7_signer_info_sk_type(
+    sk: *mut StackStPKCS7SIGNERINFO,
+) -> *mut OPENSSLSTACK {
     return sk as *mut OPENSSLSTACK;
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_pkcs7_signer_info_compfunc_type(cmp:
-        unsafe extern "C" fn(*const *const Pkcs7SignerInfoSt,
-            *const *const Pkcs7SignerInfoSt) -> i32)
-    -> unsafe extern "C" fn(*const (), *const ()) -> i32 {
+pub(crate) extern "C" fn ossl_check_pkcs7_signer_info_compfunc_type(
+    cmp: unsafe extern "C" fn(
+        *const *const Pkcs7SignerInfoSt,
+        *const *const Pkcs7SignerInfoSt,
+    ) -> i32,
+) -> unsafe extern "C" fn(*const (), *const ()) -> i32 {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*const (), *const ())
-                        -> i32>(cmp as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*const (), *const ()) -> i32>(
+            cmp as *const (),
+        )
+    };
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_pkcs7_signer_info_copyfunc_type(cpy:
-        unsafe extern "C" fn(*const Pkcs7SignerInfoSt)
-            -> *mut Pkcs7SignerInfoSt)
-    -> unsafe extern "C" fn(*const ()) -> *mut () {
+pub(crate) extern "C" fn ossl_check_pkcs7_signer_info_copyfunc_type(
+    cpy: unsafe extern "C" fn(*const Pkcs7SignerInfoSt) -> *mut Pkcs7SignerInfoSt,
+) -> unsafe extern "C" fn(*const ()) -> *mut () {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*const ())
-                        -> *mut ()>(cpy as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*const ()) -> *mut ()>(
+            cpy as *const (),
+        )
+    };
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_pkcs7_signer_info_freefunc_type(fr:
-        unsafe extern "C" fn(*mut Pkcs7SignerInfoSt) -> ())
-    -> unsafe extern "C" fn(*mut ()) -> () {
+pub(crate) extern "C" fn ossl_check_pkcs7_signer_info_freefunc_type(
+    fr: unsafe extern "C" fn(*mut Pkcs7SignerInfoSt) -> (),
+) -> unsafe extern "C" fn(*mut ()) -> () {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*mut ()) -> ()>(fr as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*mut ()) -> ()>(fr as *const ())
+    };
 }
 
 /// clang-format on
@@ -157,12 +156,10 @@ pub(crate) type PKCS7RECIPINFO = Pkcs7RecipInfoSt;
 
 /// clang-format off
 pub(crate) type SkPKCS7RECIPINFOCompfunc =
-    unsafe extern "C" fn(*const *const Pkcs7RecipInfoSt,
-        *const *const Pkcs7RecipInfoSt) -> i32;
+    unsafe extern "C" fn(*const *const Pkcs7RecipInfoSt, *const *const Pkcs7RecipInfoSt) -> i32;
 
 /// clang-format off
-pub(crate) type SkPKCS7RECIPINFOFreefunc =
-    unsafe extern "C" fn(*mut Pkcs7RecipInfoSt) -> ();
+pub(crate) type SkPKCS7RECIPINFOFreefunc = unsafe extern "C" fn(*mut Pkcs7RecipInfoSt) -> ();
 
 /// clang-format off
 pub(crate) type SkPKCS7RECIPINFOCopyfunc =
@@ -170,75 +167,77 @@ pub(crate) type SkPKCS7RECIPINFOCopyfunc =
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn sk_pkcs7_recip_info_freefunc_thunk(freefunc_arg:
-        unsafe extern "C" fn(*mut ()) -> (), ptr: *mut ()) -> () {
-    let freefunc: Option<unsafe extern "C" fn(*mut Pkcs7RecipInfoSt) -> ()> =
-        Some(unsafe {
-                core::mem::transmute::<*const (),
-                        unsafe extern "C" fn(*mut Pkcs7RecipInfoSt)
-                            -> ()>(freefunc_arg as *const ())
-            });
-    unsafe {
-        freefunc.unwrap()(ptr as *mut PKCS7RECIPINFO as *mut Pkcs7RecipInfoSt)
-    };
+pub(crate) extern "C" fn sk_pkcs7_recip_info_freefunc_thunk(
+    freefunc_arg: unsafe extern "C" fn(*mut ()) -> (),
+    ptr: *mut (),
+) -> () {
+    let freefunc: Option<unsafe extern "C" fn(*mut Pkcs7RecipInfoSt) -> ()> = Some(unsafe {
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*mut Pkcs7RecipInfoSt) -> ()>(
+            freefunc_arg as *const (),
+        )
+    });
+    unsafe { freefunc.unwrap()(ptr as *mut PKCS7RECIPINFO as *mut Pkcs7RecipInfoSt) };
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_pkcs7_recip_info_type(ptr:
-        *mut PKCS7RECIPINFO) -> *mut PKCS7RECIPINFO {
+pub(crate) extern "C" fn ossl_check_pkcs7_recip_info_type(
+    ptr: *mut PKCS7RECIPINFO,
+) -> *mut PKCS7RECIPINFO {
     return ptr;
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_const_pkcs7_recip_info_sk_type(sk:
-        *const StackStPKCS7RECIPINFO) -> *const OPENSSLSTACK {
+pub(crate) extern "C" fn ossl_check_const_pkcs7_recip_info_sk_type(
+    sk: *const StackStPKCS7RECIPINFO,
+) -> *const OPENSSLSTACK {
     return sk as *const OPENSSLSTACK;
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_pkcs7_recip_info_sk_type(sk:
-        *mut StackStPKCS7RECIPINFO) -> *mut OPENSSLSTACK {
+pub(crate) extern "C" fn ossl_check_pkcs7_recip_info_sk_type(
+    sk: *mut StackStPKCS7RECIPINFO,
+) -> *mut OPENSSLSTACK {
     return sk as *mut OPENSSLSTACK;
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_pkcs7_recip_info_compfunc_type(cmp:
-        unsafe extern "C" fn(*const *const Pkcs7RecipInfoSt,
-            *const *const Pkcs7RecipInfoSt) -> i32)
-    -> unsafe extern "C" fn(*const (), *const ()) -> i32 {
+pub(crate) extern "C" fn ossl_check_pkcs7_recip_info_compfunc_type(
+    cmp: unsafe extern "C" fn(
+        *const *const Pkcs7RecipInfoSt,
+        *const *const Pkcs7RecipInfoSt,
+    ) -> i32,
+) -> unsafe extern "C" fn(*const (), *const ()) -> i32 {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*const (), *const ())
-                        -> i32>(cmp as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*const (), *const ()) -> i32>(
+            cmp as *const (),
+        )
+    };
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_pkcs7_recip_info_copyfunc_type(cpy:
-        unsafe extern "C" fn(*const Pkcs7RecipInfoSt)
-            -> *mut Pkcs7RecipInfoSt)
-    -> unsafe extern "C" fn(*const ()) -> *mut () {
+pub(crate) extern "C" fn ossl_check_pkcs7_recip_info_copyfunc_type(
+    cpy: unsafe extern "C" fn(*const Pkcs7RecipInfoSt) -> *mut Pkcs7RecipInfoSt,
+) -> unsafe extern "C" fn(*const ()) -> *mut () {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*const ())
-                        -> *mut ()>(cpy as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*const ()) -> *mut ()>(
+            cpy as *const (),
+        )
+    };
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_pkcs7_recip_info_freefunc_type(fr:
-        unsafe extern "C" fn(*mut Pkcs7RecipInfoSt) -> ())
-    -> unsafe extern "C" fn(*mut ()) -> () {
+pub(crate) extern "C" fn ossl_check_pkcs7_recip_info_freefunc_type(
+    fr: unsafe extern "C" fn(*mut Pkcs7RecipInfoSt) -> (),
+) -> unsafe extern "C" fn(*mut ()) -> () {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*mut ()) -> ()>(fr as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*mut ()) -> ()>(fr as *const ())
+    };
 }
 
 /// clang-format on
@@ -351,74 +350,72 @@ pub(crate) type SkPKCS7Compfunc =
 pub(crate) type SkPKCS7Freefunc = unsafe extern "C" fn(*mut Pkcs7St) -> ();
 
 /// clang-format off
-pub(crate) type SkPKCS7Copyfunc =
-    unsafe extern "C" fn(*const Pkcs7St) -> *mut Pkcs7St;
+pub(crate) type SkPKCS7Copyfunc = unsafe extern "C" fn(*const Pkcs7St) -> *mut Pkcs7St;
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn sk_pkcs7_freefunc_thunk(freefunc_arg:
-        unsafe extern "C" fn(*mut ()) -> (), ptr: *mut ()) -> () {
-    let freefunc: Option<unsafe extern "C" fn(*mut Pkcs7St) -> ()> =
-        Some(unsafe {
-                core::mem::transmute::<*const (),
-                        unsafe extern "C" fn(*mut Pkcs7St)
-                            -> ()>(freefunc_arg as *const ())
-            });
+pub(crate) extern "C" fn sk_pkcs7_freefunc_thunk(
+    freefunc_arg: unsafe extern "C" fn(*mut ()) -> (),
+    ptr: *mut (),
+) -> () {
+    let freefunc: Option<unsafe extern "C" fn(*mut Pkcs7St) -> ()> = Some(unsafe {
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*mut Pkcs7St) -> ()>(
+            freefunc_arg as *const (),
+        )
+    });
     unsafe { freefunc.unwrap()(ptr as *mut PKCS7 as *mut Pkcs7St) };
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_pkcs7_type(ptr: *mut PKCS7)
-    -> *mut PKCS7 {
+pub(crate) extern "C" fn ossl_check_pkcs7_type(ptr: *mut PKCS7) -> *mut PKCS7 {
     return ptr;
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_const_pkcs7_sk_type(sk:
-        *const StackStPKCS7) -> *const OPENSSLSTACK {
+pub(crate) extern "C" fn ossl_check_const_pkcs7_sk_type(
+    sk: *const StackStPKCS7,
+) -> *const OPENSSLSTACK {
     return sk as *const OPENSSLSTACK;
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_pkcs7_sk_type(sk: *mut StackStPKCS7)
-    -> *mut OPENSSLSTACK {
+pub(crate) extern "C" fn ossl_check_pkcs7_sk_type(sk: *mut StackStPKCS7) -> *mut OPENSSLSTACK {
     return sk as *mut OPENSSLSTACK;
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_pkcs7_compfunc_type(cmp:
-        unsafe extern "C" fn(*const *const Pkcs7St, *const *const Pkcs7St)
-            -> i32) -> unsafe extern "C" fn(*const (), *const ()) -> i32 {
+pub(crate) extern "C" fn ossl_check_pkcs7_compfunc_type(
+    cmp: unsafe extern "C" fn(*const *const Pkcs7St, *const *const Pkcs7St) -> i32,
+) -> unsafe extern "C" fn(*const (), *const ()) -> i32 {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*const (), *const ())
-                        -> i32>(cmp as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*const (), *const ()) -> i32>(
+            cmp as *const (),
+        )
+    };
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_pkcs7_copyfunc_type(cpy:
-        unsafe extern "C" fn(*const Pkcs7St) -> *mut Pkcs7St)
-    -> unsafe extern "C" fn(*const ()) -> *mut () {
+pub(crate) extern "C" fn ossl_check_pkcs7_copyfunc_type(
+    cpy: unsafe extern "C" fn(*const Pkcs7St) -> *mut Pkcs7St,
+) -> unsafe extern "C" fn(*const ()) -> *mut () {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*const ())
-                        -> *mut ()>(cpy as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*const ()) -> *mut ()>(
+            cpy as *const (),
+        )
+    };
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_pkcs7_freefunc_type(fr:
-        unsafe extern "C" fn(*mut Pkcs7St) -> ())
-    -> unsafe extern "C" fn(*mut ()) -> () {
+pub(crate) extern "C" fn ossl_check_pkcs7_freefunc_type(
+    fr: unsafe extern "C" fn(*mut Pkcs7St) -> (),
+) -> unsafe extern "C" fn(*mut ()) -> () {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*mut ()) -> ()>(fr as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*mut ()) -> ()>(fr as *const ())
+    };
 }

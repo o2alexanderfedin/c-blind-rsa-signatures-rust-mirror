@@ -1,6 +1,6 @@
 use super::*;
-use crate::{OpensslCoreCtxSt, OsslCoreBioSt, OsslCoreHandleSt};
 use crate::gen::types_h::OSSLDISPATCH;
+use crate::{OpensslCoreCtxSt, OsslCoreBioSt, OsslCoreHandleSt};
 
 ///Dispatch table element.  function_id numbers and the functions are defined
 ///in core_dispatch.h, see macros with 'OSSL_CORE_MAKE_FUNC' in their names.
@@ -92,9 +92,12 @@ pub(crate) type OSSLThreadStopHandlerFn = unsafe extern "C" fn(*mut ()) -> ();
 ///|provctx|    a provider side context object, optionally created if the
 ///             provider needs it.  This value is passed to other provider
 ///             functions, notably other context constructors.
-pub(crate) type OSSLProviderInitFn =
-    unsafe extern "C" fn(*const OsslCoreHandleSt, *const OsslDispatchSt,
-        *mut *const OsslDispatchSt, *mut *mut ()) -> i32;
+pub(crate) type OSSLProviderInitFn = unsafe extern "C" fn(
+    *const OsslCoreHandleSt,
+    *const OsslDispatchSt,
+    *mut *const OsslDispatchSt,
+    *mut *mut (),
+) -> i32;
 
 ///Generic callback function signature.
 ///
@@ -107,17 +110,14 @@ pub(crate) type OSSLProviderInitFn =
 ///
 ///libcrypto may use the OSSL_PARAM array to create arguments for an
 ///application callback it knows about.
-pub(crate) type OSSLCALLBACK =
-    unsafe extern "C" fn(*const OsslParamSt, *mut ()) -> i32;
+pub(crate) type OSSLCALLBACK = unsafe extern "C" fn(*const OsslParamSt, *mut ()) -> i32;
 
 pub(crate) type OSSLINOUTCALLBACK =
-    unsafe extern "C" fn(*const OsslParamSt, *mut OsslParamSt, *mut ())
-        -> i32;
+    unsafe extern "C" fn(*const OsslParamSt, *mut OsslParamSt, *mut ()) -> i32;
 
 ///Passphrase callback function signature
 ///
 ///This is similar to the generic callback function above, but adds a
 ///result parameter.
 pub(crate) type OSSLPASSPHRASECALLBACK =
-    unsafe extern "C" fn(*mut i8, u64, *mut u64, *const OsslParamSt, *mut ())
-        -> i32;
+    unsafe extern "C" fn(*mut i8, u64, *mut u64, *const OsslParamSt, *mut ()) -> i32;

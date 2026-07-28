@@ -1,8 +1,5 @@
 use super::*;
-use crate::{
-    ECDSASIGSt, EcGroupSt, EcMethodSt, EcParametersSt, EcPointSt,
-    EcpkParametersSt,
-};
+use crate::{ECDSASIGSt, EcGroupSt, EcMethodSt, EcParametersSt, EcPointSt, EcpkParametersSt};
 
 /// Enum for the point conversion form as defined in X9.62 (ECDSA)
 /// for the encoding of a elliptic curve point (x,y)

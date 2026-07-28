@@ -1,36 +1,30 @@
 use super::*;
-use crate::{
-    ASN1ITEMSt, AUTHORITYKEYIDSt, Asn1ObjectSt, Asn1PctxSt, Asn1SctxSt,
-    BignumCtx, BignumSt, BioSt, BnBlindingSt, BnGencbSt, BnMontCtxSt,
-    BnRecpCtxSt, CompCtxSt, CompMethodSt, CtPolicyEvalCtxSt, CtlogSt,
-    CtlogStoreSt, DISTPOINTSt, DhMethod, DhSt, DsaMethod, DsaSt,
-    EcKeyMethodSt, EcKeySt, EngineSt, EvpAsymCipherSt, EvpCipherCtxSt,
-    EvpCipherSt, EvpEncodeCtxSt, EvpKdfCtxSt, EvpKdfSt, EvpKemSt,
-    EvpKeyexchSt, EvpKeymgmtSt, EvpMacCtxSt, EvpMacSt, EvpMdCtxSt, EvpMdSt,
-    EvpPkeyAsn1MethodSt, EvpPkeyCtxSt, EvpPkeyMethodSt, EvpPkeySt,
-    EvpRandCtxSt, EvpRandSt, EvpSignatureSt, EvpSkeySt, EvpSkeymgmtSt,
-    HmacCtxSt, ISSUINGDISTPOINTSt, NAMECONSTRAINTSSt, OcspResponderIdSt,
-    OcspResponseSt, OsslDecoderCtxSt, OsslDecoderSt, OsslEncoderCtxSt,
-    OsslEncoderSt, OsslHttpReqCtxSt, OsslInitSettingsSt, OsslLibCtxSt,
-    OsslParamBldSt, OsslProviderSt, OsslSelfTestSt, OsslStoreInfoSt,
-    OsslStoreSearchSt, Pkcs8PrivKeyInfoSt, RandDrbgSt, RsaMethSt, RsaSt,
-    SctCtxSt, SctSt, SslCtxSt, SslDaneSt, SslSt, UiMethodSt, UiSt, V3ExtCtx,
-    X509CrlMethodSt, X509CrlSt, X509LookupMethodSt, X509LookupSt, X509NameSt,
-    X509ObjectSt, X509POLICYCACHESt, X509POLICYLEVELSt, X509POLICYNODESt,
-    X509POLICYTREESt, X509PubkeySt, X509RevokedSt, X509SigInfoSt, X509St,
-    X509StoreCtxSt, X509StoreSt, X509VERIFYPARAMSt,
-};
 use crate::gen::asn1_h::{Asn1StringSt, Asn1StringTableSt, Asn1TypeSt};
 use crate::gen::buffer_h::BufMemSt;
 use crate::gen::conftypes_h::ConfSt;
-use crate::gen::core_h::{
-    OsslAlgorithmSt, OsslDispatchSt, OsslItemSt, OsslParamSt,
-};
+use crate::gen::core_h::{OsslAlgorithmSt, OsslDispatchSt, OsslItemSt, OsslParamSt};
 use crate::gen::crypto_h::CryptoExDataSt;
 use crate::gen::err_h::ErrStateSt;
 use crate::gen::rand_h::RandMethSt;
 use crate::gen::rsa_h::{RsaOaepParamsSt, RsaPssParamsSt};
 use crate::gen::x509_h::X509AlgorSt;
+use crate::{
+    ASN1ITEMSt, AUTHORITYKEYIDSt, Asn1ObjectSt, Asn1PctxSt, Asn1SctxSt, BignumCtx, BignumSt, BioSt,
+    BnBlindingSt, BnGencbSt, BnMontCtxSt, BnRecpCtxSt, CompCtxSt, CompMethodSt, CtPolicyEvalCtxSt,
+    CtlogSt, CtlogStoreSt, DISTPOINTSt, DhMethod, DhSt, DsaMethod, DsaSt, EcKeyMethodSt, EcKeySt,
+    EngineSt, EvpAsymCipherSt, EvpCipherCtxSt, EvpCipherSt, EvpEncodeCtxSt, EvpKdfCtxSt, EvpKdfSt,
+    EvpKemSt, EvpKeyexchSt, EvpKeymgmtSt, EvpMacCtxSt, EvpMacSt, EvpMdCtxSt, EvpMdSt,
+    EvpPkeyAsn1MethodSt, EvpPkeyCtxSt, EvpPkeyMethodSt, EvpPkeySt, EvpRandCtxSt, EvpRandSt,
+    EvpSignatureSt, EvpSkeySt, EvpSkeymgmtSt, HmacCtxSt, ISSUINGDISTPOINTSt, NAMECONSTRAINTSSt,
+    OcspResponderIdSt, OcspResponseSt, OsslDecoderCtxSt, OsslDecoderSt, OsslEncoderCtxSt,
+    OsslEncoderSt, OsslHttpReqCtxSt, OsslInitSettingsSt, OsslLibCtxSt, OsslParamBldSt,
+    OsslProviderSt, OsslSelfTestSt, OsslStoreInfoSt, OsslStoreSearchSt, Pkcs8PrivKeyInfoSt,
+    RandDrbgSt, RsaMethSt, RsaSt, SctCtxSt, SctSt, SslCtxSt, SslDaneSt, SslSt, UiMethodSt, UiSt,
+    V3ExtCtx, X509CrlMethodSt, X509CrlSt, X509LookupMethodSt, X509LookupSt, X509NameSt,
+    X509ObjectSt, X509POLICYCACHESt, X509POLICYLEVELSt, X509POLICYNODESt, X509POLICYTREESt,
+    X509PubkeySt, X509RevokedSt, X509SigInfoSt, X509St, X509StoreCtxSt, X509StoreSt,
+    X509VERIFYPARAMSt,
+};
 
 pub(crate) type OSSLPROVIDER = OsslProviderSt;
 
@@ -272,8 +266,7 @@ pub(crate) type OSSLPARAM = OsslParamSt;
 
 pub(crate) type OSSLPARAMBLD = OsslParamBldSt;
 
-pub(crate) type PemPasswordCb =
-    unsafe extern "C" fn(*mut i8, i32, i32, *mut ()) -> i32;
+pub(crate) type PemPasswordCb = unsafe extern "C" fn(*mut i8, i32, i32, *mut ()) -> i32;
 
 pub(crate) type OSSLENCODER = OsslEncoderSt;
 

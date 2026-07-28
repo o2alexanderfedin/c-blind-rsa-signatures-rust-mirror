@@ -1,17 +1,15 @@
 use super::*;
-use crate::{
-    StackStX509, StackStX509ALGOR, StackStX509ATTRIBUTE, StackStX509CRL,
-    StackStX509EXTENSION, StackStX509INFO, StackStX509NAME,
-    StackStX509NAMEENTRY, StackStX509REVOKED, X509AttributesSt, X509CertAuxSt,
-    X509CinfSt, X509CrlInfoSt, X509CrlSt, X509ExtensionSt, X509NameEntrySt,
-    X509NameSt, X509ReqInfoSt, X509ReqSt, X509RevokedSt, X509SigSt, X509St,
-};
 use crate::gen::evp_h::EVPCIPHERINFO;
 use crate::gen::stack_h::OPENSSLSTACK;
 use crate::gen::types_h::{
-    ASN1BITSTRING, ASN1IA5STRING, ASN1INTEGER, ASN1OBJECT, ASN1OCTETSTRING,
-    ASN1TIME, ASN1TYPE, EVPPKEY, X509, X509ALGOR, X509CRL, X509NAME,
-    X509PUBKEY, X509REVOKED,
+    ASN1BITSTRING, ASN1IA5STRING, ASN1INTEGER, ASN1OBJECT, ASN1OCTETSTRING, ASN1TIME, ASN1TYPE,
+    EVPPKEY, X509, X509ALGOR, X509CRL, X509NAME, X509PUBKEY, X509REVOKED,
+};
+use crate::{
+    StackStX509, StackStX509ALGOR, StackStX509ATTRIBUTE, StackStX509CRL, StackStX509EXTENSION,
+    StackStX509INFO, StackStX509NAME, StackStX509NAMEENTRY, StackStX509REVOKED, X509AttributesSt,
+    X509CertAuxSt, X509CinfSt, X509CrlInfoSt, X509CrlSt, X509ExtensionSt, X509NameEntrySt,
+    X509NameSt, X509ReqInfoSt, X509ReqSt, X509RevokedSt, X509SigSt, X509St,
 };
 
 #[repr(C)]
@@ -24,94 +22,91 @@ pub(crate) struct X509AlgorSt {
 /// Needed stacks for types defined in other headers */
 ////* clang-format off
 pub(crate) type SkX509NAMECompfunc =
-    unsafe extern "C" fn(*const *const X509NameSt, *const *const X509NameSt)
-        -> i32;
+    unsafe extern "C" fn(*const *const X509NameSt, *const *const X509NameSt) -> i32;
 
 /// Needed stacks for types defined in other headers */
 ////* clang-format off
-pub(crate) type SkX509NAMEFreefunc =
-    unsafe extern "C" fn(*mut X509NameSt) -> ();
+pub(crate) type SkX509NAMEFreefunc = unsafe extern "C" fn(*mut X509NameSt) -> ();
 
 /// Needed stacks for types defined in other headers */
 ////* clang-format off
-pub(crate) type SkX509NAMECopyfunc =
-    unsafe extern "C" fn(*const X509NameSt) -> *mut X509NameSt;
+pub(crate) type SkX509NAMECopyfunc = unsafe extern "C" fn(*const X509NameSt) -> *mut X509NameSt;
 
 #[inline]
 /// Needed stacks for types defined in other headers */
 ////* clang-format off
-pub(crate) extern "C" fn sk_x509_name_freefunc_thunk(freefunc_arg:
-        unsafe extern "C" fn(*mut ()) -> (), ptr: *mut ()) -> () {
-    let freefunc: Option<unsafe extern "C" fn(*mut X509NameSt) -> ()> =
-        Some(unsafe {
-                core::mem::transmute::<*const (),
-                        unsafe extern "C" fn(*mut X509NameSt)
-                            -> ()>(freefunc_arg as *const ())
-            });
+pub(crate) extern "C" fn sk_x509_name_freefunc_thunk(
+    freefunc_arg: unsafe extern "C" fn(*mut ()) -> (),
+    ptr: *mut (),
+) -> () {
+    let freefunc: Option<unsafe extern "C" fn(*mut X509NameSt) -> ()> = Some(unsafe {
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*mut X509NameSt) -> ()>(
+            freefunc_arg as *const (),
+        )
+    });
     unsafe { freefunc.unwrap()(ptr as *mut X509NAME as *mut X509NameSt) };
 }
 
 #[inline]
 /// Needed stacks for types defined in other headers */
 ////* clang-format off
-pub(crate) extern "C" fn ossl_check_x509_name_type(ptr: *mut X509NAME)
-    -> *mut X509NAME {
+pub(crate) extern "C" fn ossl_check_x509_name_type(ptr: *mut X509NAME) -> *mut X509NAME {
     return ptr;
 }
 
 #[inline]
 /// Needed stacks for types defined in other headers */
 ////* clang-format off
-pub(crate) extern "C" fn ossl_check_const_x509_name_sk_type(sk:
-        *const StackStX509NAME) -> *const OPENSSLSTACK {
+pub(crate) extern "C" fn ossl_check_const_x509_name_sk_type(
+    sk: *const StackStX509NAME,
+) -> *const OPENSSLSTACK {
     return sk as *const OPENSSLSTACK;
 }
 
 #[inline]
 /// Needed stacks for types defined in other headers */
 ////* clang-format off
-pub(crate) extern "C" fn ossl_check_x509_name_sk_type(sk:
-        *mut StackStX509NAME) -> *mut OPENSSLSTACK {
+pub(crate) extern "C" fn ossl_check_x509_name_sk_type(
+    sk: *mut StackStX509NAME,
+) -> *mut OPENSSLSTACK {
     return sk as *mut OPENSSLSTACK;
 }
 
 #[inline]
 /// Needed stacks for types defined in other headers */
 ////* clang-format off
-pub(crate) extern "C" fn ossl_check_x509_name_compfunc_type(cmp:
-        unsafe extern "C" fn(*const *const X509NameSt,
-            *const *const X509NameSt) -> i32)
-    -> unsafe extern "C" fn(*const (), *const ()) -> i32 {
+pub(crate) extern "C" fn ossl_check_x509_name_compfunc_type(
+    cmp: unsafe extern "C" fn(*const *const X509NameSt, *const *const X509NameSt) -> i32,
+) -> unsafe extern "C" fn(*const (), *const ()) -> i32 {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*const (), *const ())
-                        -> i32>(cmp as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*const (), *const ()) -> i32>(
+            cmp as *const (),
+        )
+    };
 }
 
 #[inline]
 /// Needed stacks for types defined in other headers */
 ////* clang-format off
-pub(crate) extern "C" fn ossl_check_x509_name_copyfunc_type(cpy:
-        unsafe extern "C" fn(*const X509NameSt) -> *mut X509NameSt)
-    -> unsafe extern "C" fn(*const ()) -> *mut () {
+pub(crate) extern "C" fn ossl_check_x509_name_copyfunc_type(
+    cpy: unsafe extern "C" fn(*const X509NameSt) -> *mut X509NameSt,
+) -> unsafe extern "C" fn(*const ()) -> *mut () {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*const ())
-                        -> *mut ()>(cpy as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*const ()) -> *mut ()>(
+            cpy as *const (),
+        )
+    };
 }
 
 #[inline]
 /// Needed stacks for types defined in other headers */
 ////* clang-format off
-pub(crate) extern "C" fn ossl_check_x509_name_freefunc_type(fr:
-        unsafe extern "C" fn(*mut X509NameSt) -> ())
-    -> unsafe extern "C" fn(*mut ()) -> () {
+pub(crate) extern "C" fn ossl_check_x509_name_freefunc_type(
+    fr: unsafe extern "C" fn(*mut X509NameSt) -> (),
+) -> unsafe extern "C" fn(*mut ()) -> () {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*mut ()) -> ()>(fr as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*mut ()) -> ()>(fr as *const ())
+    };
 }
 
 pub(crate) type SkX509Compfunc =
@@ -119,18 +114,18 @@ pub(crate) type SkX509Compfunc =
 
 pub(crate) type SkX509Freefunc = unsafe extern "C" fn(*mut X509St) -> ();
 
-pub(crate) type SkX509Copyfunc =
-    unsafe extern "C" fn(*const X509St) -> *mut X509St;
+pub(crate) type SkX509Copyfunc = unsafe extern "C" fn(*const X509St) -> *mut X509St;
 
 #[inline]
-pub(crate) extern "C" fn sk_x509_freefunc_thunk(freefunc_arg:
-        unsafe extern "C" fn(*mut ()) -> (), ptr: *mut ()) -> () {
-    let freefunc: Option<unsafe extern "C" fn(*mut X509St) -> ()> =
-        Some(unsafe {
-                core::mem::transmute::<*const (),
-                        unsafe extern "C" fn(*mut X509St)
-                            -> ()>(freefunc_arg as *const ())
-            });
+pub(crate) extern "C" fn sk_x509_freefunc_thunk(
+    freefunc_arg: unsafe extern "C" fn(*mut ()) -> (),
+    ptr: *mut (),
+) -> () {
+    let freefunc: Option<unsafe extern "C" fn(*mut X509St) -> ()> = Some(unsafe {
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*mut X509St) -> ()>(
+            freefunc_arg as *const (),
+        )
+    });
     unsafe { freefunc.unwrap()(ptr as *mut X509 as *mut X509St) };
 }
 
@@ -140,194 +135,185 @@ pub(crate) extern "C" fn ossl_check_x509_type(ptr: *mut X509) -> *mut X509 {
 }
 
 #[inline]
-pub(crate) extern "C" fn ossl_check_const_x509_sk_type(sk: *const StackStX509)
-    -> *const OPENSSLSTACK {
+pub(crate) extern "C" fn ossl_check_const_x509_sk_type(
+    sk: *const StackStX509,
+) -> *const OPENSSLSTACK {
     return sk as *const OPENSSLSTACK;
 }
 
 #[inline]
-pub(crate) extern "C" fn ossl_check_x509_sk_type(sk: *mut StackStX509)
-    -> *mut OPENSSLSTACK {
+pub(crate) extern "C" fn ossl_check_x509_sk_type(sk: *mut StackStX509) -> *mut OPENSSLSTACK {
     return sk as *mut OPENSSLSTACK;
 }
 
 #[inline]
-pub(crate) extern "C" fn ossl_check_x509_compfunc_type(cmp:
-        unsafe extern "C" fn(*const *const X509St, *const *const X509St)
-            -> i32) -> unsafe extern "C" fn(*const (), *const ()) -> i32 {
+pub(crate) extern "C" fn ossl_check_x509_compfunc_type(
+    cmp: unsafe extern "C" fn(*const *const X509St, *const *const X509St) -> i32,
+) -> unsafe extern "C" fn(*const (), *const ()) -> i32 {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*const (), *const ())
-                        -> i32>(cmp as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*const (), *const ()) -> i32>(
+            cmp as *const (),
+        )
+    };
 }
 
 #[inline]
-pub(crate) extern "C" fn ossl_check_x509_copyfunc_type(cpy:
-        unsafe extern "C" fn(*const X509St) -> *mut X509St)
-    -> unsafe extern "C" fn(*const ()) -> *mut () {
+pub(crate) extern "C" fn ossl_check_x509_copyfunc_type(
+    cpy: unsafe extern "C" fn(*const X509St) -> *mut X509St,
+) -> unsafe extern "C" fn(*const ()) -> *mut () {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*const ())
-                        -> *mut ()>(cpy as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*const ()) -> *mut ()>(
+            cpy as *const (),
+        )
+    };
 }
 
 #[inline]
-pub(crate) extern "C" fn ossl_check_x509_freefunc_type(fr:
-        unsafe extern "C" fn(*mut X509St) -> ())
-    -> unsafe extern "C" fn(*mut ()) -> () {
+pub(crate) extern "C" fn ossl_check_x509_freefunc_type(
+    fr: unsafe extern "C" fn(*mut X509St) -> (),
+) -> unsafe extern "C" fn(*mut ()) -> () {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*mut ()) -> ()>(fr as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*mut ()) -> ()>(fr as *const ())
+    };
 }
 
 pub(crate) type SkX509REVOKEDCompfunc =
-    unsafe extern "C" fn(*const *const X509RevokedSt,
-        *const *const X509RevokedSt) -> i32;
+    unsafe extern "C" fn(*const *const X509RevokedSt, *const *const X509RevokedSt) -> i32;
 
-pub(crate) type SkX509REVOKEDFreefunc =
-    unsafe extern "C" fn(*mut X509RevokedSt) -> ();
+pub(crate) type SkX509REVOKEDFreefunc = unsafe extern "C" fn(*mut X509RevokedSt) -> ();
 
 pub(crate) type SkX509REVOKEDCopyfunc =
     unsafe extern "C" fn(*const X509RevokedSt) -> *mut X509RevokedSt;
 
 #[inline]
-pub(crate) extern "C" fn sk_x509_revoked_freefunc_thunk(freefunc_arg:
-        unsafe extern "C" fn(*mut ()) -> (), ptr: *mut ()) -> () {
-    let freefunc: Option<unsafe extern "C" fn(*mut X509RevokedSt) -> ()> =
-        Some(unsafe {
-                core::mem::transmute::<*const (),
-                        unsafe extern "C" fn(*mut X509RevokedSt)
-                            -> ()>(freefunc_arg as *const ())
-            });
-    unsafe {
-        freefunc.unwrap()(ptr as *mut X509REVOKED as *mut X509RevokedSt)
+pub(crate) extern "C" fn sk_x509_revoked_freefunc_thunk(
+    freefunc_arg: unsafe extern "C" fn(*mut ()) -> (),
+    ptr: *mut (),
+) -> () {
+    let freefunc: Option<unsafe extern "C" fn(*mut X509RevokedSt) -> ()> = Some(unsafe {
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*mut X509RevokedSt) -> ()>(
+            freefunc_arg as *const (),
+        )
+    });
+    unsafe { freefunc.unwrap()(ptr as *mut X509REVOKED as *mut X509RevokedSt) };
+}
+
+#[inline]
+pub(crate) extern "C" fn ossl_check_x509_revoked_type(ptr: *mut X509REVOKED) -> *mut X509REVOKED {
+    return ptr;
+}
+
+#[inline]
+pub(crate) extern "C" fn ossl_check_const_x509_revoked_sk_type(
+    sk: *const StackStX509REVOKED,
+) -> *const OPENSSLSTACK {
+    return sk as *const OPENSSLSTACK;
+}
+
+#[inline]
+pub(crate) extern "C" fn ossl_check_x509_revoked_sk_type(
+    sk: *mut StackStX509REVOKED,
+) -> *mut OPENSSLSTACK {
+    return sk as *mut OPENSSLSTACK;
+}
+
+#[inline]
+pub(crate) extern "C" fn ossl_check_x509_revoked_compfunc_type(
+    cmp: unsafe extern "C" fn(*const *const X509RevokedSt, *const *const X509RevokedSt) -> i32,
+) -> unsafe extern "C" fn(*const (), *const ()) -> i32 {
+    return unsafe {
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*const (), *const ()) -> i32>(
+            cmp as *const (),
+        )
     };
 }
 
 #[inline]
-pub(crate) extern "C" fn ossl_check_x509_revoked_type(ptr: *mut X509REVOKED)
-    -> *mut X509REVOKED {
-    return ptr;
-}
-
-#[inline]
-pub(crate) extern "C" fn ossl_check_const_x509_revoked_sk_type(sk:
-        *const StackStX509REVOKED) -> *const OPENSSLSTACK {
-    return sk as *const OPENSSLSTACK;
-}
-
-#[inline]
-pub(crate) extern "C" fn ossl_check_x509_revoked_sk_type(sk:
-        *mut StackStX509REVOKED) -> *mut OPENSSLSTACK {
-    return sk as *mut OPENSSLSTACK;
-}
-
-#[inline]
-pub(crate) extern "C" fn ossl_check_x509_revoked_compfunc_type(cmp:
-        unsafe extern "C" fn(*const *const X509RevokedSt,
-            *const *const X509RevokedSt) -> i32)
-    -> unsafe extern "C" fn(*const (), *const ()) -> i32 {
+pub(crate) extern "C" fn ossl_check_x509_revoked_copyfunc_type(
+    cpy: unsafe extern "C" fn(*const X509RevokedSt) -> *mut X509RevokedSt,
+) -> unsafe extern "C" fn(*const ()) -> *mut () {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*const (), *const ())
-                        -> i32>(cmp as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*const ()) -> *mut ()>(
+            cpy as *const (),
+        )
+    };
 }
 
 #[inline]
-pub(crate) extern "C" fn ossl_check_x509_revoked_copyfunc_type(cpy:
-        unsafe extern "C" fn(*const X509RevokedSt) -> *mut X509RevokedSt)
-    -> unsafe extern "C" fn(*const ()) -> *mut () {
+pub(crate) extern "C" fn ossl_check_x509_revoked_freefunc_type(
+    fr: unsafe extern "C" fn(*mut X509RevokedSt) -> (),
+) -> unsafe extern "C" fn(*mut ()) -> () {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*const ())
-                        -> *mut ()>(cpy as *const ())
-        };
-}
-
-#[inline]
-pub(crate) extern "C" fn ossl_check_x509_revoked_freefunc_type(fr:
-        unsafe extern "C" fn(*mut X509RevokedSt) -> ())
-    -> unsafe extern "C" fn(*mut ()) -> () {
-    return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*mut ()) -> ()>(fr as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*mut ()) -> ()>(fr as *const ())
+    };
 }
 
 pub(crate) type SkX509CRLCompfunc =
-    unsafe extern "C" fn(*const *const X509CrlSt, *const *const X509CrlSt)
-        -> i32;
+    unsafe extern "C" fn(*const *const X509CrlSt, *const *const X509CrlSt) -> i32;
 
-pub(crate) type SkX509CRLFreefunc =
-    unsafe extern "C" fn(*mut X509CrlSt) -> ();
+pub(crate) type SkX509CRLFreefunc = unsafe extern "C" fn(*mut X509CrlSt) -> ();
 
-pub(crate) type SkX509CRLCopyfunc =
-    unsafe extern "C" fn(*const X509CrlSt) -> *mut X509CrlSt;
+pub(crate) type SkX509CRLCopyfunc = unsafe extern "C" fn(*const X509CrlSt) -> *mut X509CrlSt;
 
 #[inline]
-pub(crate) extern "C" fn sk_x509_crl_freefunc_thunk(freefunc_arg:
-        unsafe extern "C" fn(*mut ()) -> (), ptr: *mut ()) -> () {
-    let freefunc: Option<unsafe extern "C" fn(*mut X509CrlSt) -> ()> =
-        Some(unsafe {
-                core::mem::transmute::<*const (),
-                        unsafe extern "C" fn(*mut X509CrlSt)
-                            -> ()>(freefunc_arg as *const ())
-            });
+pub(crate) extern "C" fn sk_x509_crl_freefunc_thunk(
+    freefunc_arg: unsafe extern "C" fn(*mut ()) -> (),
+    ptr: *mut (),
+) -> () {
+    let freefunc: Option<unsafe extern "C" fn(*mut X509CrlSt) -> ()> = Some(unsafe {
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*mut X509CrlSt) -> ()>(
+            freefunc_arg as *const (),
+        )
+    });
     unsafe { freefunc.unwrap()(ptr as *mut X509CRL as *mut X509CrlSt) };
 }
 
 #[inline]
-pub(crate) extern "C" fn ossl_check_x509_crl_type(ptr: *mut X509CRL)
-    -> *mut X509CRL {
+pub(crate) extern "C" fn ossl_check_x509_crl_type(ptr: *mut X509CRL) -> *mut X509CRL {
     return ptr;
 }
 
 #[inline]
-pub(crate) extern "C" fn ossl_check_const_x509_crl_sk_type(sk:
-        *const StackStX509CRL) -> *const OPENSSLSTACK {
+pub(crate) extern "C" fn ossl_check_const_x509_crl_sk_type(
+    sk: *const StackStX509CRL,
+) -> *const OPENSSLSTACK {
     return sk as *const OPENSSLSTACK;
 }
 
 #[inline]
-pub(crate) extern "C" fn ossl_check_x509_crl_sk_type(sk: *mut StackStX509CRL)
-    -> *mut OPENSSLSTACK {
+pub(crate) extern "C" fn ossl_check_x509_crl_sk_type(sk: *mut StackStX509CRL) -> *mut OPENSSLSTACK {
     return sk as *mut OPENSSLSTACK;
 }
 
 #[inline]
-pub(crate) extern "C" fn ossl_check_x509_crl_compfunc_type(cmp:
-        unsafe extern "C" fn(*const *const X509CrlSt, *const *const X509CrlSt)
-            -> i32) -> unsafe extern "C" fn(*const (), *const ()) -> i32 {
+pub(crate) extern "C" fn ossl_check_x509_crl_compfunc_type(
+    cmp: unsafe extern "C" fn(*const *const X509CrlSt, *const *const X509CrlSt) -> i32,
+) -> unsafe extern "C" fn(*const (), *const ()) -> i32 {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*const (), *const ())
-                        -> i32>(cmp as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*const (), *const ()) -> i32>(
+            cmp as *const (),
+        )
+    };
 }
 
 #[inline]
-pub(crate) extern "C" fn ossl_check_x509_crl_copyfunc_type(cpy:
-        unsafe extern "C" fn(*const X509CrlSt) -> *mut X509CrlSt)
-    -> unsafe extern "C" fn(*const ()) -> *mut () {
+pub(crate) extern "C" fn ossl_check_x509_crl_copyfunc_type(
+    cpy: unsafe extern "C" fn(*const X509CrlSt) -> *mut X509CrlSt,
+) -> unsafe extern "C" fn(*const ()) -> *mut () {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*const ())
-                        -> *mut ()>(cpy as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*const ()) -> *mut ()>(
+            cpy as *const (),
+        )
+    };
 }
 
 #[inline]
-pub(crate) extern "C" fn ossl_check_x509_crl_freefunc_type(fr:
-        unsafe extern "C" fn(*mut X509CrlSt) -> ())
-    -> unsafe extern "C" fn(*mut ()) -> () {
+pub(crate) extern "C" fn ossl_check_x509_crl_freefunc_type(
+    fr: unsafe extern "C" fn(*mut X509CrlSt) -> (),
+) -> unsafe extern "C" fn(*mut ()) -> () {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*mut ()) -> ()>(fr as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*mut ()) -> ()>(fr as *const ())
+    };
 }
 
 pub(crate) type X509ALGORS = StackStX509ALGOR;
@@ -347,12 +333,10 @@ pub(crate) type X509NAMEENTRY = X509NameEntrySt;
 
 /// clang-format off
 pub(crate) type SkX509NAMEENTRYCompfunc =
-    unsafe extern "C" fn(*const *const X509NameEntrySt,
-        *const *const X509NameEntrySt) -> i32;
+    unsafe extern "C" fn(*const *const X509NameEntrySt, *const *const X509NameEntrySt) -> i32;
 
 /// clang-format off
-pub(crate) type SkX509NAMEENTRYFreefunc =
-    unsafe extern "C" fn(*mut X509NameEntrySt) -> ();
+pub(crate) type SkX509NAMEENTRYFreefunc = unsafe extern "C" fn(*mut X509NameEntrySt) -> ();
 
 /// clang-format off
 pub(crate) type SkX509NAMEENTRYCopyfunc =
@@ -360,86 +344,84 @@ pub(crate) type SkX509NAMEENTRYCopyfunc =
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn sk_x509_name_entry_freefunc_thunk(freefunc_arg:
-        unsafe extern "C" fn(*mut ()) -> (), ptr: *mut ()) -> () {
-    let freefunc: Option<unsafe extern "C" fn(*mut X509NameEntrySt) -> ()> =
-        Some(unsafe {
-                core::mem::transmute::<*const (),
-                        unsafe extern "C" fn(*mut X509NameEntrySt)
-                            -> ()>(freefunc_arg as *const ())
-            });
-    unsafe {
-        freefunc.unwrap()(ptr as *mut X509NAMEENTRY as *mut X509NameEntrySt)
-    };
+pub(crate) extern "C" fn sk_x509_name_entry_freefunc_thunk(
+    freefunc_arg: unsafe extern "C" fn(*mut ()) -> (),
+    ptr: *mut (),
+) -> () {
+    let freefunc: Option<unsafe extern "C" fn(*mut X509NameEntrySt) -> ()> = Some(unsafe {
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*mut X509NameEntrySt) -> ()>(
+            freefunc_arg as *const (),
+        )
+    });
+    unsafe { freefunc.unwrap()(ptr as *mut X509NAMEENTRY as *mut X509NameEntrySt) };
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_x509_name_entry_type(ptr:
-        *mut X509NAMEENTRY) -> *mut X509NAMEENTRY {
+pub(crate) extern "C" fn ossl_check_x509_name_entry_type(
+    ptr: *mut X509NAMEENTRY,
+) -> *mut X509NAMEENTRY {
     return ptr;
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_const_x509_name_entry_sk_type(sk:
-        *const StackStX509NAMEENTRY) -> *const OPENSSLSTACK {
+pub(crate) extern "C" fn ossl_check_const_x509_name_entry_sk_type(
+    sk: *const StackStX509NAMEENTRY,
+) -> *const OPENSSLSTACK {
     return sk as *const OPENSSLSTACK;
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_x509_name_entry_sk_type(sk:
-        *mut StackStX509NAMEENTRY) -> *mut OPENSSLSTACK {
+pub(crate) extern "C" fn ossl_check_x509_name_entry_sk_type(
+    sk: *mut StackStX509NAMEENTRY,
+) -> *mut OPENSSLSTACK {
     return sk as *mut OPENSSLSTACK;
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_x509_name_entry_compfunc_type(cmp:
-        unsafe extern "C" fn(*const *const X509NameEntrySt,
-            *const *const X509NameEntrySt) -> i32)
-    -> unsafe extern "C" fn(*const (), *const ()) -> i32 {
+pub(crate) extern "C" fn ossl_check_x509_name_entry_compfunc_type(
+    cmp: unsafe extern "C" fn(*const *const X509NameEntrySt, *const *const X509NameEntrySt) -> i32,
+) -> unsafe extern "C" fn(*const (), *const ()) -> i32 {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*const (), *const ())
-                        -> i32>(cmp as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*const (), *const ()) -> i32>(
+            cmp as *const (),
+        )
+    };
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_x509_name_entry_copyfunc_type(cpy:
-        unsafe extern "C" fn(*const X509NameEntrySt) -> *mut X509NameEntrySt)
-    -> unsafe extern "C" fn(*const ()) -> *mut () {
+pub(crate) extern "C" fn ossl_check_x509_name_entry_copyfunc_type(
+    cpy: unsafe extern "C" fn(*const X509NameEntrySt) -> *mut X509NameEntrySt,
+) -> unsafe extern "C" fn(*const ()) -> *mut () {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*const ())
-                        -> *mut ()>(cpy as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*const ()) -> *mut ()>(
+            cpy as *const (),
+        )
+    };
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_x509_name_entry_freefunc_type(fr:
-        unsafe extern "C" fn(*mut X509NameEntrySt) -> ())
-    -> unsafe extern "C" fn(*mut ()) -> () {
+pub(crate) extern "C" fn ossl_check_x509_name_entry_freefunc_type(
+    fr: unsafe extern "C" fn(*mut X509NameEntrySt) -> (),
+) -> unsafe extern "C" fn(*mut ()) -> () {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*mut ()) -> ()>(fr as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*mut ()) -> ()>(fr as *const ())
+    };
 }
 
 pub(crate) type X509EXTENSION = X509ExtensionSt;
 
 /// clang-format off
 pub(crate) type SkX509EXTENSIONCompfunc =
-    unsafe extern "C" fn(*const *const X509ExtensionSt,
-        *const *const X509ExtensionSt) -> i32;
+    unsafe extern "C" fn(*const *const X509ExtensionSt, *const *const X509ExtensionSt) -> i32;
 
 /// clang-format off
-pub(crate) type SkX509EXTENSIONFreefunc =
-    unsafe extern "C" fn(*mut X509ExtensionSt) -> ();
+pub(crate) type SkX509EXTENSIONFreefunc = unsafe extern "C" fn(*mut X509ExtensionSt) -> ();
 
 /// clang-format off
 pub(crate) type SkX509EXTENSIONCopyfunc =
@@ -447,74 +429,74 @@ pub(crate) type SkX509EXTENSIONCopyfunc =
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn sk_x509_extension_freefunc_thunk(freefunc_arg:
-        unsafe extern "C" fn(*mut ()) -> (), ptr: *mut ()) -> () {
-    let freefunc: Option<unsafe extern "C" fn(*mut X509ExtensionSt) -> ()> =
-        Some(unsafe {
-                core::mem::transmute::<*const (),
-                        unsafe extern "C" fn(*mut X509ExtensionSt)
-                            -> ()>(freefunc_arg as *const ())
-            });
-    unsafe {
-        freefunc.unwrap()(ptr as *mut X509EXTENSION as *mut X509ExtensionSt)
-    };
+pub(crate) extern "C" fn sk_x509_extension_freefunc_thunk(
+    freefunc_arg: unsafe extern "C" fn(*mut ()) -> (),
+    ptr: *mut (),
+) -> () {
+    let freefunc: Option<unsafe extern "C" fn(*mut X509ExtensionSt) -> ()> = Some(unsafe {
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*mut X509ExtensionSt) -> ()>(
+            freefunc_arg as *const (),
+        )
+    });
+    unsafe { freefunc.unwrap()(ptr as *mut X509EXTENSION as *mut X509ExtensionSt) };
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_x509_extension_type(ptr:
-        *mut X509EXTENSION) -> *mut X509EXTENSION {
+pub(crate) extern "C" fn ossl_check_x509_extension_type(
+    ptr: *mut X509EXTENSION,
+) -> *mut X509EXTENSION {
     return ptr;
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_const_x509_extension_sk_type(sk:
-        *const StackStX509EXTENSION) -> *const OPENSSLSTACK {
+pub(crate) extern "C" fn ossl_check_const_x509_extension_sk_type(
+    sk: *const StackStX509EXTENSION,
+) -> *const OPENSSLSTACK {
     return sk as *const OPENSSLSTACK;
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_x509_extension_sk_type(sk:
-        *mut StackStX509EXTENSION) -> *mut OPENSSLSTACK {
+pub(crate) extern "C" fn ossl_check_x509_extension_sk_type(
+    sk: *mut StackStX509EXTENSION,
+) -> *mut OPENSSLSTACK {
     return sk as *mut OPENSSLSTACK;
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_x509_extension_compfunc_type(cmp:
-        unsafe extern "C" fn(*const *const X509ExtensionSt,
-            *const *const X509ExtensionSt) -> i32)
-    -> unsafe extern "C" fn(*const (), *const ()) -> i32 {
+pub(crate) extern "C" fn ossl_check_x509_extension_compfunc_type(
+    cmp: unsafe extern "C" fn(*const *const X509ExtensionSt, *const *const X509ExtensionSt) -> i32,
+) -> unsafe extern "C" fn(*const (), *const ()) -> i32 {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*const (), *const ())
-                        -> i32>(cmp as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*const (), *const ()) -> i32>(
+            cmp as *const (),
+        )
+    };
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_x509_extension_copyfunc_type(cpy:
-        unsafe extern "C" fn(*const X509ExtensionSt) -> *mut X509ExtensionSt)
-    -> unsafe extern "C" fn(*const ()) -> *mut () {
+pub(crate) extern "C" fn ossl_check_x509_extension_copyfunc_type(
+    cpy: unsafe extern "C" fn(*const X509ExtensionSt) -> *mut X509ExtensionSt,
+) -> unsafe extern "C" fn(*const ()) -> *mut () {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*const ())
-                        -> *mut ()>(cpy as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*const ()) -> *mut ()>(
+            cpy as *const (),
+        )
+    };
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_x509_extension_freefunc_type(fr:
-        unsafe extern "C" fn(*mut X509ExtensionSt) -> ())
-    -> unsafe extern "C" fn(*mut ()) -> () {
+pub(crate) extern "C" fn ossl_check_x509_extension_freefunc_type(
+    fr: unsafe extern "C" fn(*mut X509ExtensionSt) -> (),
+) -> unsafe extern "C" fn(*mut ()) -> () {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*mut ()) -> ()>(fr as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*mut ()) -> ()>(fr as *const ())
+    };
 }
 
 /// clang-format on
@@ -524,12 +506,10 @@ pub(crate) type X509ATTRIBUTE = X509AttributesSt;
 
 /// clang-format off
 pub(crate) type SkX509ATTRIBUTECompfunc =
-    unsafe extern "C" fn(*const *const X509AttributesSt,
-        *const *const X509AttributesSt) -> i32;
+    unsafe extern "C" fn(*const *const X509AttributesSt, *const *const X509AttributesSt) -> i32;
 
 /// clang-format off
-pub(crate) type SkX509ATTRIBUTEFreefunc =
-    unsafe extern "C" fn(*mut X509AttributesSt) -> ();
+pub(crate) type SkX509ATTRIBUTEFreefunc = unsafe extern "C" fn(*mut X509AttributesSt) -> ();
 
 /// clang-format off
 pub(crate) type SkX509ATTRIBUTECopyfunc =
@@ -537,75 +517,77 @@ pub(crate) type SkX509ATTRIBUTECopyfunc =
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn sk_x509_attribute_freefunc_thunk(freefunc_arg:
-        unsafe extern "C" fn(*mut ()) -> (), ptr: *mut ()) -> () {
-    let freefunc: Option<unsafe extern "C" fn(*mut X509AttributesSt) -> ()> =
-        Some(unsafe {
-                core::mem::transmute::<*const (),
-                        unsafe extern "C" fn(*mut X509AttributesSt)
-                            -> ()>(freefunc_arg as *const ())
-            });
-    unsafe {
-        freefunc.unwrap()(ptr as *mut X509ATTRIBUTE as *mut X509AttributesSt)
-    };
+pub(crate) extern "C" fn sk_x509_attribute_freefunc_thunk(
+    freefunc_arg: unsafe extern "C" fn(*mut ()) -> (),
+    ptr: *mut (),
+) -> () {
+    let freefunc: Option<unsafe extern "C" fn(*mut X509AttributesSt) -> ()> = Some(unsafe {
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*mut X509AttributesSt) -> ()>(
+            freefunc_arg as *const (),
+        )
+    });
+    unsafe { freefunc.unwrap()(ptr as *mut X509ATTRIBUTE as *mut X509AttributesSt) };
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_x509_attribute_type(ptr:
-        *mut X509ATTRIBUTE) -> *mut X509ATTRIBUTE {
+pub(crate) extern "C" fn ossl_check_x509_attribute_type(
+    ptr: *mut X509ATTRIBUTE,
+) -> *mut X509ATTRIBUTE {
     return ptr;
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_const_x509_attribute_sk_type(sk:
-        *const StackStX509ATTRIBUTE) -> *const OPENSSLSTACK {
+pub(crate) extern "C" fn ossl_check_const_x509_attribute_sk_type(
+    sk: *const StackStX509ATTRIBUTE,
+) -> *const OPENSSLSTACK {
     return sk as *const OPENSSLSTACK;
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_x509_attribute_sk_type(sk:
-        *mut StackStX509ATTRIBUTE) -> *mut OPENSSLSTACK {
+pub(crate) extern "C" fn ossl_check_x509_attribute_sk_type(
+    sk: *mut StackStX509ATTRIBUTE,
+) -> *mut OPENSSLSTACK {
     return sk as *mut OPENSSLSTACK;
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_x509_attribute_compfunc_type(cmp:
-        unsafe extern "C" fn(*const *const X509AttributesSt,
-            *const *const X509AttributesSt) -> i32)
-    -> unsafe extern "C" fn(*const (), *const ()) -> i32 {
+pub(crate) extern "C" fn ossl_check_x509_attribute_compfunc_type(
+    cmp: unsafe extern "C" fn(
+        *const *const X509AttributesSt,
+        *const *const X509AttributesSt,
+    ) -> i32,
+) -> unsafe extern "C" fn(*const (), *const ()) -> i32 {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*const (), *const ())
-                        -> i32>(cmp as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*const (), *const ()) -> i32>(
+            cmp as *const (),
+        )
+    };
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_x509_attribute_copyfunc_type(cpy:
-        unsafe extern "C" fn(*const X509AttributesSt)
-            -> *mut X509AttributesSt)
-    -> unsafe extern "C" fn(*const ()) -> *mut () {
+pub(crate) extern "C" fn ossl_check_x509_attribute_copyfunc_type(
+    cpy: unsafe extern "C" fn(*const X509AttributesSt) -> *mut X509AttributesSt,
+) -> unsafe extern "C" fn(*const ()) -> *mut () {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*const ())
-                        -> *mut ()>(cpy as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*const ()) -> *mut ()>(
+            cpy as *const (),
+        )
+    };
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_x509_attribute_freefunc_type(fr:
-        unsafe extern "C" fn(*mut X509AttributesSt) -> ())
-    -> unsafe extern "C" fn(*mut ()) -> () {
+pub(crate) extern "C" fn ossl_check_x509_attribute_freefunc_type(
+    fr: unsafe extern "C" fn(*mut X509AttributesSt) -> (),
+) -> unsafe extern "C" fn(*mut ()) -> () {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*mut ()) -> ()>(fr as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*mut ()) -> ()>(fr as *const ())
+    };
 }
 
 /// clang-format on
@@ -649,85 +631,82 @@ pub(crate) type X509INFO = X509InfoSt;
 
 /// clang-format off
 pub(crate) type SkX509INFOCompfunc =
-    unsafe extern "C" fn(*const *const X509InfoSt, *const *const X509InfoSt)
-        -> i32;
+    unsafe extern "C" fn(*const *const X509InfoSt, *const *const X509InfoSt) -> i32;
 
 /// clang-format off
-pub(crate) type SkX509INFOFreefunc =
-    unsafe extern "C" fn(*mut X509InfoSt) -> ();
+pub(crate) type SkX509INFOFreefunc = unsafe extern "C" fn(*mut X509InfoSt) -> ();
 
 /// clang-format off
-pub(crate) type SkX509INFOCopyfunc =
-    unsafe extern "C" fn(*const X509InfoSt) -> *mut X509InfoSt;
+pub(crate) type SkX509INFOCopyfunc = unsafe extern "C" fn(*const X509InfoSt) -> *mut X509InfoSt;
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn sk_x509_info_freefunc_thunk(freefunc_arg:
-        unsafe extern "C" fn(*mut ()) -> (), ptr: *mut ()) -> () {
-    let freefunc: Option<unsafe extern "C" fn(*mut X509InfoSt) -> ()> =
-        Some(unsafe {
-                core::mem::transmute::<*const (),
-                        unsafe extern "C" fn(*mut X509InfoSt)
-                            -> ()>(freefunc_arg as *const ())
-            });
+pub(crate) extern "C" fn sk_x509_info_freefunc_thunk(
+    freefunc_arg: unsafe extern "C" fn(*mut ()) -> (),
+    ptr: *mut (),
+) -> () {
+    let freefunc: Option<unsafe extern "C" fn(*mut X509InfoSt) -> ()> = Some(unsafe {
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*mut X509InfoSt) -> ()>(
+            freefunc_arg as *const (),
+        )
+    });
     unsafe { freefunc.unwrap()(ptr as *mut X509INFO as *mut X509InfoSt) };
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_x509_info_type(ptr: *mut X509INFO)
-    -> *mut X509INFO {
+pub(crate) extern "C" fn ossl_check_x509_info_type(ptr: *mut X509INFO) -> *mut X509INFO {
     return ptr;
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_const_x509_info_sk_type(sk:
-        *const StackStX509INFO) -> *const OPENSSLSTACK {
+pub(crate) extern "C" fn ossl_check_const_x509_info_sk_type(
+    sk: *const StackStX509INFO,
+) -> *const OPENSSLSTACK {
     return sk as *const OPENSSLSTACK;
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_x509_info_sk_type(sk:
-        *mut StackStX509INFO) -> *mut OPENSSLSTACK {
+pub(crate) extern "C" fn ossl_check_x509_info_sk_type(
+    sk: *mut StackStX509INFO,
+) -> *mut OPENSSLSTACK {
     return sk as *mut OPENSSLSTACK;
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_x509_info_compfunc_type(cmp:
-        unsafe extern "C" fn(*const *const X509InfoSt,
-            *const *const X509InfoSt) -> i32)
-    -> unsafe extern "C" fn(*const (), *const ()) -> i32 {
+pub(crate) extern "C" fn ossl_check_x509_info_compfunc_type(
+    cmp: unsafe extern "C" fn(*const *const X509InfoSt, *const *const X509InfoSt) -> i32,
+) -> unsafe extern "C" fn(*const (), *const ()) -> i32 {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*const (), *const ())
-                        -> i32>(cmp as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*const (), *const ()) -> i32>(
+            cmp as *const (),
+        )
+    };
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_x509_info_copyfunc_type(cpy:
-        unsafe extern "C" fn(*const X509InfoSt) -> *mut X509InfoSt)
-    -> unsafe extern "C" fn(*const ()) -> *mut () {
+pub(crate) extern "C" fn ossl_check_x509_info_copyfunc_type(
+    cpy: unsafe extern "C" fn(*const X509InfoSt) -> *mut X509InfoSt,
+) -> unsafe extern "C" fn(*const ()) -> *mut () {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*const ())
-                        -> *mut ()>(cpy as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*const ()) -> *mut ()>(
+            cpy as *const (),
+        )
+    };
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_x509_info_freefunc_type(fr:
-        unsafe extern "C" fn(*mut X509InfoSt) -> ())
-    -> unsafe extern "C" fn(*mut ()) -> () {
+pub(crate) extern "C" fn ossl_check_x509_info_freefunc_type(
+    fr: unsafe extern "C" fn(*mut X509InfoSt) -> (),
+) -> unsafe extern "C" fn(*mut ()) -> () {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*mut ()) -> ()>(fr as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*mut ()) -> ()>(fr as *const ())
+    };
 }
 
 ///The next 2 structures and their 8 routines are used to manipulate Netscape's

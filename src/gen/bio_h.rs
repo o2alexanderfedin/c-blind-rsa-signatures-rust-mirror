@@ -1,7 +1,7 @@
 use super::*;
-use crate::{BioAddrSt, BioAddrinfoSt, BioMethodSt, BioSt, StackStBIO};
 use crate::gen::stack_h::OPENSSLSTACK;
 use crate::gen::types_h::{BIO, SSL};
+use crate::{BioAddrSt, BioAddrinfoSt, BioMethodSt, BioSt, StackStBIO};
 
 /// the BIO FLAGS values 0x1000 to 0x8000 are reserved for internal KTLS flags
 pub(crate) type BIOADDR = BioAddrSt;
@@ -12,8 +12,7 @@ pub(crate) type BIOCallbackFn =
     unsafe extern "C" fn(*mut BioSt, i32, *const i8, i32, i64, i64) -> i64;
 
 pub(crate) type BIOCallbackFnEx =
-    unsafe extern "C" fn(*mut BioSt, i32, *const i8, u64, i32, i64, i32,
-        *mut u64) -> i64;
+    unsafe extern "C" fn(*mut BioSt, i32, *const i8, u64, i32, i64, i32, *mut u64) -> i64;
 
 pub(crate) type BIOMETHOD = BioMethodSt;
 
@@ -29,19 +28,19 @@ pub(crate) type SkBIOCompfunc =
 pub(crate) type SkBIOFreefunc = unsafe extern "C" fn(*mut BioSt) -> ();
 
 /// clang-format off
-pub(crate) type SkBIOCopyfunc =
-    unsafe extern "C" fn(*const BioSt) -> *mut BioSt;
+pub(crate) type SkBIOCopyfunc = unsafe extern "C" fn(*const BioSt) -> *mut BioSt;
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn sk_bio_freefunc_thunk(freefunc_arg:
-        unsafe extern "C" fn(*mut ()) -> (), ptr: *mut ()) -> () {
-    let freefunc: Option<unsafe extern "C" fn(*mut BioSt) -> ()> =
-        Some(unsafe {
-                core::mem::transmute::<*const (),
-                        unsafe extern "C" fn(*mut BioSt)
-                            -> ()>(freefunc_arg as *const ())
-            });
+pub(crate) extern "C" fn sk_bio_freefunc_thunk(
+    freefunc_arg: unsafe extern "C" fn(*mut ()) -> (),
+    ptr: *mut (),
+) -> () {
+    let freefunc: Option<unsafe extern "C" fn(*mut BioSt) -> ()> = Some(unsafe {
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*mut BioSt) -> ()>(
+            freefunc_arg as *const (),
+        )
+    });
     unsafe { freefunc.unwrap()(ptr as *mut BIO as *mut BioSt) };
 }
 
@@ -53,51 +52,50 @@ pub(crate) extern "C" fn ossl_check_bio_type(ptr: *mut BIO) -> *mut BIO {
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_const_bio_sk_type(sk: *const StackStBIO)
-    -> *const OPENSSLSTACK {
+pub(crate) extern "C" fn ossl_check_const_bio_sk_type(
+    sk: *const StackStBIO,
+) -> *const OPENSSLSTACK {
     return sk as *const OPENSSLSTACK;
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_bio_sk_type(sk: *mut StackStBIO)
-    -> *mut OPENSSLSTACK {
+pub(crate) extern "C" fn ossl_check_bio_sk_type(sk: *mut StackStBIO) -> *mut OPENSSLSTACK {
     return sk as *mut OPENSSLSTACK;
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_bio_compfunc_type(cmp:
-        unsafe extern "C" fn(*const *const BioSt, *const *const BioSt) -> i32)
-    -> unsafe extern "C" fn(*const (), *const ()) -> i32 {
+pub(crate) extern "C" fn ossl_check_bio_compfunc_type(
+    cmp: unsafe extern "C" fn(*const *const BioSt, *const *const BioSt) -> i32,
+) -> unsafe extern "C" fn(*const (), *const ()) -> i32 {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*const (), *const ())
-                        -> i32>(cmp as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*const (), *const ()) -> i32>(
+            cmp as *const (),
+        )
+    };
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_bio_copyfunc_type(cpy:
-        unsafe extern "C" fn(*const BioSt) -> *mut BioSt)
-    -> unsafe extern "C" fn(*const ()) -> *mut () {
+pub(crate) extern "C" fn ossl_check_bio_copyfunc_type(
+    cpy: unsafe extern "C" fn(*const BioSt) -> *mut BioSt,
+) -> unsafe extern "C" fn(*const ()) -> *mut () {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*const ())
-                        -> *mut ()>(cpy as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*const ()) -> *mut ()>(
+            cpy as *const (),
+        )
+    };
 }
 
 #[inline]
 /// clang-format off
-pub(crate) extern "C" fn ossl_check_bio_freefunc_type(fr:
-        unsafe extern "C" fn(*mut BioSt) -> ())
-    -> unsafe extern "C" fn(*mut ()) -> () {
+pub(crate) extern "C" fn ossl_check_bio_freefunc_type(
+    fr: unsafe extern "C" fn(*mut BioSt) -> (),
+) -> unsafe extern "C" fn(*mut ()) -> () {
     return unsafe {
-            core::mem::transmute::<*const (),
-                    unsafe extern "C" fn(*mut ()) -> ()>(fr as *const ())
-        };
+        core::mem::transmute::<*const (), unsafe extern "C" fn(*mut ()) -> ()>(fr as *const ())
+    };
 }
 
 /// Prefix and suffix callback in ASN1 BIO
