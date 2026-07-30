@@ -658,12 +658,12 @@ pub(crate) extern "C" fn brsa_publickey_id(
     id_len: u64,
     pk: *const BRSAPublicKey,
 ) -> i32 {
-    let mut spki: BRSASerializedKey = unsafe { core::mem::zeroed() };
+    let mut spki: BRSASerializedKey = BRSASerializedKey::default();
     if brsa_publickey_export_spki(unsafe { &*context }, &mut spki, unsafe { &*pk }) != 0 {
         return -1;
     }
     let mut h: [u8; 32] = [0; 32];
-    let mut hash_ctx: SHA256CTX = unsafe { core::mem::zeroed() };
+    let mut hash_ctx: SHA256CTX = SHA256CTX::default();
     if unsafe { sha256_init(&mut hash_ctx) } != ERR_LIB_NONE
         || unsafe { sha256_update(&mut hash_ctx, spki.bytes as *const (), spki.bytes_len) }
             != ERR_LIB_NONE
@@ -1181,12 +1181,7 @@ extern "C" fn _check_canonical(sk: &BRSASecretKey, blind_message: &BRSABlindMess
                 }
                 break '__c3;
             }
-            {
-                let __p = &mut i;
-                let __t = *__p;
-                *__p = (*__p).wrapping_add(1);
-                __t
-            };
+            i = i.wrapping_add(1);
         }
     }
     unsafe {

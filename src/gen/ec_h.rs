@@ -27,7 +27,7 @@ pub(crate) type ECPARAMETERS = EcParametersSt;
 ////*               handling of internal curves                        */
 ////*******************************************************************
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct ECBuiltinCurve {
     pub(crate) nid: i32,
     pub(crate) comment: *const i8,

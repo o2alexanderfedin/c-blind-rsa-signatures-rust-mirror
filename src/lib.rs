@@ -78,61 +78,61 @@ pub extern "C" fn main() -> i32 {
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct ASN1ITEMSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct ASN1TEMPLATESt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct ASN1TLCSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct ASN1VALUESt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct AUTHORITYKEYIDSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct BRSAHashFunction {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct DISTPOINTSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct DSASIGSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct ECDSASIGSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct SFILE {
     pub(crate) _opaque: [u8; 0],
 }
@@ -140,571 +140,571 @@ pub(crate) struct SFILE {
 pub(crate) type FILE = SFILE;
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct ISSUINGDISTPOINTSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct NAMECONSTRAINTSSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509POLICYCACHESt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509POLICYLEVELSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509POLICYNODESt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509POLICYTREESt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509VERIFYPARAMSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509CrlInfoSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509CrlSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509ExtensionSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509NameEntrySt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509NameSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509PubkeySt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509ReqInfoSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509ReqSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509SigSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct OpaquePthreadT {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct Asn1ObjectSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct Asn1PctxSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct Asn1SctxSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct BignumCtx {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct BignumSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct BioAddrSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct BioAddrinfoSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct BioMethodSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct BioSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct BnBlindingSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct BnGencbSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct BnMontCtxSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct BnRecpCtxSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct CompCtxSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct CompMethodSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct ConfImoduleSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct ConfModuleSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct CtPolicyEvalCtxSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct CtlogSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct CtlogStoreSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct DhMethod {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct DhSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct DsaMethod {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct DsaSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EcGroupSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EcKeyMethodSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EcKeySt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EcMethodSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EcParametersSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EcPointSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EcpkParametersSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EngineSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EvpEncodeCtxSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EvpAsymCipherSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EvpCipherCtxSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EvpCipherSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EvpKdfCtxSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EvpKdfSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EvpKemSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EvpKeyexchSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EvpKeymgmtSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EvpMacCtxSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EvpMacSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EvpMdCtxSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EvpMdSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EvpPkeyAsn1MethodSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EvpPkeyCtxSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EvpPkeyMethodSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EvpPkeySt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EvpRandCtxSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EvpRandSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EvpSignatureSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EvpSkeySt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EvpSkeymgmtSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct HmacCtxSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct Hostent {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct IntmaxT {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct LhashNodeSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct LhashSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct OcspResponderIdSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct OcspResponseSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct OpensslCoreCtxSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct OsslCoreBioSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct OsslCoreHandleSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct OsslDecoderCtxSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct OsslDecoderSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct OsslEncoderCtxSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct OsslEncoderSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct OsslHttpReqCtxSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct OsslInitSettingsSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct OsslLibCtxSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct OsslParamBldSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct OsslProviderSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct OsslSelfTestSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct OsslStoreInfoSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct OsslStoreSearchSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct Pkcs8PrivKeyInfoSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct OpaquePthreadOnceT {
     pub(crate) _opaque: [u8; 0],
 }
@@ -712,343 +712,343 @@ pub(crate) struct OpaquePthreadOnceT {
 pub(crate) type PthreadOnceT = OpaquePthreadOnceT;
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct RandDrbgSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct RsaMethSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct RsaSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct SctCtxSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct SctSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct SslCtxSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct SslDaneSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct SslSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStASN1GENERALSTRING {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStASN1INTEGER {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStASN1OBJECT {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStASN1STRINGTABLE {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStASN1TYPE {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStASN1UTF8STRING {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStBIO {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStCONFVALUE {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStOCSPRESPONSE {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStOPENSSLBLOCK {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStOPENSSLCSTRING {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStOPENSSLSTRING {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStPKCS7 {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStPKCS7RECIPINFO {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStPKCS7SIGNERINFO {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStPOLICYQUALINFO {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStX509 {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStX509ALGOR {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStX509ATTRIBUTE {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStX509CRL {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStX509EXTENSION {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStX509INFO {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStX509LOOKUP {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStX509NAME {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStX509NAMEENTRY {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStX509OBJECT {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStX509POLICYNODE {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStX509REVOKED {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStX509TRUST {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStX509VERIFYPARAM {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct StackStVoid {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct Tm {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct UiMethodSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct UiSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct UintmaxT {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct V3ExtCtx {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509AttributesSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509CertAuxSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509CinfSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509CrlMethodSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509LookupMethodSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509LookupSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509ObjectSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509RevokedSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509SigInfoSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509St {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509StoreCtxSt {
     pub(crate) _opaque: [u8; 0],
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509StoreSt {
     pub(crate) _opaque: [u8; 0],
 }

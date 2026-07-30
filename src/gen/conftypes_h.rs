@@ -5,7 +5,7 @@ use crate::BioSt;
 
 /// clang-format on
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct ConfSt {
     pub(crate) meth: *mut CONFMETHOD,
     pub(crate) meth_data: *mut (),

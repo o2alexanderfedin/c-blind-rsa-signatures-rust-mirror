@@ -21,7 +21,7 @@ pub(crate) union LhCONFVALUEDummy {
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct CONFVALUE {
     pub(crate) section: *mut i8,
     pub(crate) name: *mut i8,

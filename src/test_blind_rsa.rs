@@ -14,10 +14,10 @@ use crate::blind_rsa_h::{
 
 #[allow(unused_doc_comments)]
 extern "C" fn test_default() -> () {
-    let mut context: BRSAContext = unsafe { core::mem::zeroed() };
+    let mut context: BRSAContext = BRSAContext::default();
     brsa_context_init_default(&mut context);
-    let mut sk: BRSASecretKey = unsafe { core::mem::zeroed() };
-    let mut pk: BRSAPublicKey = unsafe { core::mem::zeroed() };
+    let mut sk: BRSASecretKey = BRSASecretKey::default();
+    let mut pk: BRSAPublicKey = BRSAPublicKey::default();
 
     ///Generic function pointer for provider method arrays, or other contexts where
     ///functions of various signatures must occupy a common slot in an array of
@@ -39,8 +39,8 @@ extern "C" fn test_default() -> () {
     let msg_randomizer: *const BRSAMessageRandomizer = 0 as *mut () as *const BRSAMessageRandomizer;
     let mut msg: [u8; 32] = [0; 32];
     let msg_len: u64 = core::mem::size_of::<[u8; 32]>() as u64;
-    let mut blind_msg: BRSABlindMessage = unsafe { core::mem::zeroed() };
-    let mut client_secret: BRSABlindingSecret = unsafe { core::mem::zeroed() };
+    let mut blind_msg: BRSABlindMessage = BRSABlindMessage::default();
+    let mut client_secret: BRSABlindingSecret = BRSABlindingSecret::default();
     if !(brsa_blind_message_generate(
         &raw mut context as *const BRSAContext,
         &mut blind_msg,
@@ -62,7 +62,7 @@ extern "C" fn test_default() -> () {
             let _ = 0;
         }
     };
-    let mut blind_sig: BRSABlindSignature = unsafe { core::mem::zeroed() };
+    let mut blind_sig: BRSABlindSignature = BRSABlindSignature::default();
     if !(brsa_blind_sign(
         &raw mut context as *const BRSAContext,
         &mut blind_sig,
@@ -86,7 +86,7 @@ extern "C" fn test_default() -> () {
         }
     };
     brsa_blind_message_deinit(&mut blind_msg);
-    let mut sig: BRSASignature = unsafe { core::mem::zeroed() };
+    let mut sig: BRSASignature = BRSASignature::default();
     if !(brsa_finalize(
         &raw mut context as *const BRSAContext,
         &mut sig,
@@ -160,8 +160,8 @@ extern "C" fn test_default() -> () {
             let _ = 0;
         }
     };
-    let mut sk_der: BRSASerializedKey = unsafe { core::mem::zeroed() };
-    let mut pk_der: BRSASerializedKey = unsafe { core::mem::zeroed() };
+    let mut sk_der: BRSASerializedKey = BRSASerializedKey::default();
+    let mut pk_der: BRSASerializedKey = BRSASerializedKey::default();
     if !(brsa_secretkey_export(&mut sk_der, &sk) == 0) as i32 as i64 != 0 {
         unsafe {
             __assert_rtn(
@@ -235,10 +235,10 @@ extern "C" fn test_default() -> () {
 }
 
 extern "C" fn test_deterministic() -> () {
-    let mut context: BRSAContext = unsafe { core::mem::zeroed() };
+    let mut context: BRSAContext = BRSAContext::default();
     brsa_context_init_deterministic(&mut context);
-    let mut sk: BRSASecretKey = unsafe { core::mem::zeroed() };
-    let mut pk: BRSAPublicKey = unsafe { core::mem::zeroed() };
+    let mut sk: BRSASecretKey = BRSASecretKey::default();
+    let mut pk: BRSAPublicKey = BRSAPublicKey::default();
     if !(brsa_keypair_generate(&mut sk, &mut pk, 2048) == 0) as i32 as i64 != 0 {
         unsafe {
             __assert_rtn(
@@ -256,8 +256,8 @@ extern "C" fn test_deterministic() -> () {
     let msg_randomizer: *const BRSAMessageRandomizer = 0 as *mut () as *const BRSAMessageRandomizer;
     let mut msg: [u8; 32] = [0; 32];
     let msg_len: u64 = core::mem::size_of::<[u8; 32]>() as u64;
-    let mut blind_msg: BRSABlindMessage = unsafe { core::mem::zeroed() };
-    let mut client_secret: BRSABlindingSecret = unsafe { core::mem::zeroed() };
+    let mut blind_msg: BRSABlindMessage = BRSABlindMessage::default();
+    let mut client_secret: BRSABlindingSecret = BRSABlindingSecret::default();
     if !(brsa_blind_message_generate(
         &raw mut context as *const BRSAContext,
         &mut blind_msg,
@@ -279,7 +279,7 @@ extern "C" fn test_deterministic() -> () {
             let _ = 0;
         }
     };
-    let mut blind_sig: BRSABlindSignature = unsafe { core::mem::zeroed() };
+    let mut blind_sig: BRSABlindSignature = BRSABlindSignature::default();
     if !(brsa_blind_sign(
         &raw mut context as *const BRSAContext,
         &mut blind_sig,
@@ -302,7 +302,7 @@ extern "C" fn test_deterministic() -> () {
             let _ = 0;
         }
     };
-    let mut sig: BRSASignature = unsafe { core::mem::zeroed() };
+    let mut sig: BRSASignature = BRSASignature::default();
     if !(brsa_finalize(
         &raw mut context as *const BRSAContext,
         &mut sig,
@@ -352,7 +352,7 @@ extern "C" fn test_deterministic() -> () {
         }
     };
     brsa_signature_deinit(&mut sig);
-    let mut blind_sig2: BRSABlindSignature = unsafe { core::mem::zeroed() };
+    let mut blind_sig2: BRSABlindSignature = BRSABlindSignature::default();
     if !(brsa_blind_sign(
         &raw mut context as *const BRSAContext,
         &mut blind_sig2,
@@ -406,10 +406,10 @@ extern "C" fn test_deterministic() -> () {
 }
 
 extern "C" fn test_custom_parameters() -> () {
-    let mut context: BRSAContext = unsafe { core::mem::zeroed() };
+    let mut context: BRSAContext = BRSAContext::default();
     brsa_context_init_custom(&mut context, BRSA_SHA256, 48 as u64);
-    let mut sk: BRSASecretKey = unsafe { core::mem::zeroed() };
-    let mut pk: BRSAPublicKey = unsafe { core::mem::zeroed() };
+    let mut sk: BRSASecretKey = BRSASecretKey::default();
+    let mut pk: BRSAPublicKey = BRSAPublicKey::default();
     if !(brsa_keypair_generate(&mut sk, &mut pk, 2048) == 0) as i32 as i64 != 0 {
         unsafe {
             __assert_rtn(
@@ -427,8 +427,8 @@ extern "C" fn test_custom_parameters() -> () {
     let msg_randomizer: *const BRSAMessageRandomizer = 0 as *mut () as *const BRSAMessageRandomizer;
     let mut msg: [u8; 32] = [0; 32];
     let msg_len: u64 = core::mem::size_of::<[u8; 32]>() as u64;
-    let mut blind_msg: BRSABlindMessage = unsafe { core::mem::zeroed() };
-    let mut client_secret: BRSABlindingSecret = unsafe { core::mem::zeroed() };
+    let mut blind_msg: BRSABlindMessage = BRSABlindMessage::default();
+    let mut client_secret: BRSABlindingSecret = BRSABlindingSecret::default();
     if !(brsa_blind_message_generate(
         &raw mut context as *const BRSAContext,
         &mut blind_msg,
@@ -450,7 +450,7 @@ extern "C" fn test_custom_parameters() -> () {
             let _ = 0;
         }
     };
-    let mut blind_sig: BRSABlindSignature = unsafe { core::mem::zeroed() };
+    let mut blind_sig: BRSABlindSignature = BRSABlindSignature::default();
     if !(brsa_blind_sign(
         &raw mut context as *const BRSAContext,
         &mut blind_sig,
@@ -474,7 +474,7 @@ extern "C" fn test_custom_parameters() -> () {
         }
     };
     brsa_blind_message_deinit(&mut blind_msg);
-    let mut sig: BRSASignature = unsafe { core::mem::zeroed() };
+    let mut sig: BRSASignature = BRSASignature::default();
     if !(brsa_finalize(
         &raw mut context as *const BRSAContext,
         &mut sig,

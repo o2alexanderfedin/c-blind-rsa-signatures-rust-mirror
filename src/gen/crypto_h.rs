@@ -4,7 +4,7 @@ use crate::gen::types_h::OSSLLIBCTX;
 use crate::{PthreadKeyT, PthreadOnceT, PthreadT, StackStVoid};
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct CryptoExDataSt {
     pub(crate) ctx: *mut OSSLLIBCTX,
     pub(crate) sk: *mut StackStVoid,
@@ -13,7 +13,7 @@ pub(crate) struct CryptoExDataSt {
 ///Old type for allocating dynamic locks. No longer used. Use the new thread
 ///API instead.
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct CRYPTODynlock {
     pub(crate) dummy: i32,
 }
@@ -114,7 +114,7 @@ pub(crate) type CRYPTOEXDup = unsafe extern "C" fn(
 
 /// This structure is no longer used
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct CryptoThreadidSt {
     pub(crate) dummy: i32,
 }

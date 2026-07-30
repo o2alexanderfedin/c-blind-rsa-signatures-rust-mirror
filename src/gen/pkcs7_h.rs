@@ -15,7 +15,7 @@ use crate::{
 ///Digest_Encryption_ID    rsaEncryption
 ///Key_Encryption_ID       rsaEncryption
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct PKCS7CTXSt {
     pub(crate) libctx: *mut OSSLLIBCTX,
     pub(crate) propq: *mut i8,
@@ -29,7 +29,7 @@ pub(crate) struct PKCS7CTXSt {
 pub(crate) type PKCS7CTX = PKCS7CTXSt;
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct Pkcs7IssuerAndSerialSt {
     pub(crate) issuer: *mut X509NAME,
     pub(crate) serial: *mut ASN1INTEGER,
@@ -38,7 +38,7 @@ pub(crate) struct Pkcs7IssuerAndSerialSt {
 pub(crate) type PKCS7ISSUERANDSERIAL = Pkcs7IssuerAndSerialSt;
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct Pkcs7SignerInfoSt {
     pub(crate) version: *mut ASN1INTEGER,
     pub(crate) issuer_and_serial: *mut PKCS7ISSUERANDSERIAL,
@@ -141,7 +141,7 @@ pub(crate) extern "C" fn ossl_check_pkcs7_signer_info_freefunc_type(
 
 /// clang-format on
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct Pkcs7RecipInfoSt {
     pub(crate) version: *mut ASN1INTEGER,
     pub(crate) issuer_and_serial: *mut PKCS7ISSUERANDSERIAL,
@@ -242,7 +242,7 @@ pub(crate) extern "C" fn ossl_check_pkcs7_recip_info_freefunc_type(
 
 /// clang-format on
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct Pkcs7SignedSt {
     pub(crate) version: *mut ASN1INTEGER,
     pub(crate) md_algs: *mut StackStX509ALGOR,
@@ -281,7 +281,7 @@ pub(crate) union Pkcs7StU0 {
 pub(crate) type PKCS7SIGNED = Pkcs7SignedSt;
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct Pkcs7EnvelopedSt {
     pub(crate) version: *mut ASN1INTEGER,
     pub(crate) recipientinfo: *mut StackStPKCS7RECIPINFO,
@@ -291,7 +291,7 @@ pub(crate) struct Pkcs7EnvelopedSt {
 ///The above structure is very very similar to PKCS7_SIGN_ENVELOPE. How about
 ///merging the two
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct Pkcs7EncContentSt {
     pub(crate) content_type: *mut ASN1OBJECT,
     pub(crate) algorithm: *mut X509ALGOR,
@@ -307,7 +307,7 @@ pub(crate) type PKCS7ENCCONTENT = Pkcs7EncContentSt;
 pub(crate) type PKCS7ENVELOPE = Pkcs7EnvelopedSt;
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct Pkcs7SignedandenvelopedSt {
     pub(crate) version: *mut ASN1INTEGER,
     pub(crate) md_algs: *mut StackStX509ALGOR,
@@ -321,7 +321,7 @@ pub(crate) struct Pkcs7SignedandenvelopedSt {
 pub(crate) type PKCS7SIGNENVELOPE = Pkcs7SignedandenvelopedSt;
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct Pkcs7DigestSt {
     pub(crate) version: *mut ASN1INTEGER,
     pub(crate) md: *mut X509ALGOR,
@@ -332,7 +332,7 @@ pub(crate) struct Pkcs7DigestSt {
 pub(crate) type PKCS7DIGEST = Pkcs7DigestSt;
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct Pkcs7EncryptedSt {
     pub(crate) version: *mut ASN1INTEGER,
     pub(crate) enc_data: *mut PKCS7ENCCONTENT,

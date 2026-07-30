@@ -15,7 +15,7 @@ use crate::{
 
 /// This is the base type that holds just about everything :-)
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct Asn1StringSt {
     pub(crate) length: i32,
     pub(crate) type_: i32,
@@ -60,7 +60,7 @@ pub(crate) union Asn1TypeStU0 {
 pub(crate) type ASN1VALUE = ASN1VALUESt;
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct Asn1StringTableSt {
     pub(crate) nid: i32,
     pub(crate) minsize: i64,
@@ -163,7 +163,7 @@ pub(crate) extern "C" fn ossl_check_x509_algor_freefunc_type(
 ///ASN1 type. This is useful to get round problems with invalid encodings
 ///which can break signatures.
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct ASN1ENCODINGSt {
     pub(crate) enc: *mut u8,
     pub(crate) len: i64,
@@ -360,7 +360,7 @@ pub(crate) type ASN1SEQUENCEANY = StackStASN1TYPE;
 
 /// This is used to contain a list of bit names
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct BITSTRINGBITNAMESt {
     pub(crate) bitnum: i32,
     pub(crate) lname: *const i8,

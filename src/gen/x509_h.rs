@@ -13,7 +13,7 @@ use crate::{
 };
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509AlgorSt {
     pub(crate) algorithm: *mut ASN1OBJECT,
     pub(crate) parameter: *mut ASN1TYPE,
@@ -319,7 +319,7 @@ pub(crate) extern "C" fn ossl_check_x509_crl_freefunc_type(
 pub(crate) type X509ALGORS = StackStX509ALGOR;
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509ValSt {
     pub(crate) not_before: *mut ASN1TIME,
     pub(crate) not_after: *mut ASN1TIME,
@@ -602,7 +602,7 @@ pub(crate) type X509CINF = X509CinfSt;
 pub(crate) type X509CRLINFO = X509CrlInfoSt;
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct PrivateKeySt {
     pub(crate) version: i32,
     pub(crate) enc_algor: *mut X509ALGOR,
@@ -617,7 +617,7 @@ pub(crate) struct PrivateKeySt {
 pub(crate) type X509PKEY = PrivateKeySt;
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct X509InfoSt {
     pub(crate) x509: *mut X509,
     pub(crate) crl: *mut X509CRL,
@@ -712,7 +712,7 @@ pub(crate) extern "C" fn ossl_check_x509_info_freefunc_type(
 ///The next 2 structures and their 8 routines are used to manipulate Netscape's
 ///spki structures - useful if you are writing a CA web page
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct NetscapeSpkacSt {
     pub(crate) pubkey: *mut X509PUBKEY,
     pub(crate) challenge: *mut ASN1IA5STRING,
@@ -723,7 +723,7 @@ pub(crate) struct NetscapeSpkacSt {
 pub(crate) type NETSCAPESPKAC = NetscapeSpkacSt;
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct NetscapeSpkiSt {
     pub(crate) spkac: *mut NETSCAPESPKAC,
     pub(crate) sig_algor: X509ALGOR,
@@ -734,7 +734,7 @@ pub(crate) type NETSCAPESPKI = NetscapeSpkiSt;
 
 /// Netscape certificate sequence structure
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct NetscapeCertificateSequence {
     pub(crate) type_: *mut ASN1OBJECT,
     pub(crate) certs: *mut StackStX509,
@@ -745,7 +745,7 @@ pub(crate) type NETSCAPECERTSEQUENCE = NetscapeCertificateSequence;
 
 /// Password based encryption structure
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct PBEPARAMSt {
     pub(crate) salt: *mut ASN1OCTETSTRING,
     pub(crate) iter: *mut ASN1INTEGER,
@@ -756,7 +756,7 @@ pub(crate) type PBEPARAM = PBEPARAMSt;
 
 /// Password based encryption V2 structures
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct PBE2PARAMSt {
     pub(crate) keyfunc: *mut X509ALGOR,
     pub(crate) encryption: *mut X509ALGOR,
@@ -766,7 +766,7 @@ pub(crate) struct PBE2PARAMSt {
 pub(crate) type PBE2PARAM = PBE2PARAMSt;
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct PBKDF2PARAMSt {
     pub(crate) salt: *mut ASN1TYPE,
     pub(crate) iter: *mut ASN1INTEGER,
@@ -777,14 +777,14 @@ pub(crate) struct PBKDF2PARAMSt {
 pub(crate) type PBKDF2PARAM = PBKDF2PARAMSt;
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct PBMAC1PARAM {
     pub(crate) key_derivation_func: *mut X509ALGOR,
     pub(crate) message_auth_scheme: *mut X509ALGOR,
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct SCRYPTPARAMSSt {
     pub(crate) salt: *mut ASN1OCTETSTRING,
     pub(crate) cost_parameter: *mut ASN1INTEGER,

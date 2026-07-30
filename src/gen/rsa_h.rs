@@ -8,7 +8,7 @@ pub const RSA_F4: i64 = 0x10001;
 pub const RSA_NO_PADDING: i32 = 3;
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct RsaPssParamsSt {
     pub(crate) hash_algorithm: *mut X509ALGOR,
     pub(crate) mask_gen_algorithm: *mut X509ALGOR,
@@ -18,7 +18,7 @@ pub(crate) struct RsaPssParamsSt {
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct RsaOaepParamsSt {
     pub(crate) hash_func: *mut X509ALGOR,
     pub(crate) mask_gen_func: *mut X509ALGOR,

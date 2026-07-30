@@ -1,7 +1,7 @@
 use super::*;
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct SHAstateSt {
     pub(crate) h0: u32,
     pub(crate) h1: u32,
@@ -17,7 +17,7 @@ pub(crate) struct SHAstateSt {
 pub(crate) type SHACTX = SHAstateSt;
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct SHA256stateSt {
     pub(crate) h: [u32; 8],
     pub(crate) nl: u32,

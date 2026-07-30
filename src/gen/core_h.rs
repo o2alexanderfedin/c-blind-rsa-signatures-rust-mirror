@@ -25,7 +25,7 @@ pub(crate) struct OsslDispatchSt {
 ///
 ///An array of these is always terminated by id == 0 && ptr == NULL
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct OsslItemSt {
     pub(crate) id: u32,
     pub(crate) ptr: *mut (),
@@ -36,7 +36,7 @@ pub(crate) struct OsslItemSt {
 ///
 ///An array of these is always terminated by algorithm_names == NULL
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct OsslAlgorithmSt {
     pub(crate) algorithm_names: *const i8,
     pub(crate) property_definition: *const i8,
@@ -49,7 +49,7 @@ pub(crate) struct OsslAlgorithmSt {
 ///
 ///An array of these is always terminated by key == NULL
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct OsslParamSt {
     pub(crate) key: *const i8,
     pub(crate) data_type: u32,

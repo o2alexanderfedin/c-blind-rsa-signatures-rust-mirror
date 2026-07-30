@@ -1,7 +1,7 @@
 use super::*;
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct BufMemSt {
     pub(crate) length: u64,
     pub(crate) data: *mut i8,

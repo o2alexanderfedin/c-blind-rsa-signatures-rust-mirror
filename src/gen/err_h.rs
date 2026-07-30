@@ -22,7 +22,7 @@ pub const ERR_RFLAG_FATAL: i32 = (1 << ERR_RFLAGS_OFFSET) as i32;
 pub const ERR_RFLAG_COMMON: i32 = (2 << ERR_RFLAGS_OFFSET) as i32;
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct ErrStateSt {
     pub(crate) err_flags: [i32; 16],
     pub(crate) err_marks: [i32; 16],
@@ -72,7 +72,7 @@ pub(crate) extern "C" fn err_common_error(errcode: u64) -> i32 {
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct ERRStringDataSt {
     pub(crate) error: u64,
     pub(crate) string: *const i8,

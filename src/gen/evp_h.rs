@@ -7,7 +7,7 @@ use crate::{EvpCipherCtxSt, EvpCipherSt, EvpMdSt, EvpPkeyCtxSt, OsslLibCtxSt};
 pub const EVP_PKEY_RSA: i32 = NID_rsaEncryption as i32;
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EVPCTRLTLS11MULTIBLOCKPARAM {
     pub(crate) out: *mut u8,
     pub(crate) inp: *const u8,
@@ -16,7 +16,7 @@ pub(crate) struct EVPCTRLTLS11MULTIBLOCKPARAM {
 }
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct EvpCipherInfoSt {
     pub(crate) cipher: *const EVPCIPHER,
     pub(crate) iv: [u8; 16],

@@ -107,7 +107,7 @@ pub(crate) type BIODgramSctpNotificationHandlerFn =
 
 /// BIO_sendmmsg/BIO_recvmmsg-related definitions
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct BioMsgSt {
     pub(crate) data: *mut (),
     pub(crate) data_len: u64,
@@ -120,7 +120,7 @@ pub(crate) struct BioMsgSt {
 pub(crate) type BIOMSG = BioMsgSt;
 
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub(crate) struct BioMmsgCbArgsSt {
     pub(crate) msg: *mut BIOMSG,
     pub(crate) stride: u64,
